@@ -1,0 +1,59 @@
+:root{--verde:#315745;--v2:#7f9c8e;--v3:#b5c8be;--v4:#dce6e1;--laranja:#B8420F;--texto:#26352d;--fundo:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.65;color:var(--texto);background:var(--fundo)}
+header,main,footer{max-width:900px;margin:0 auto;padding:24px}
+header{border-bottom:2px solid var(--v4)}
+header p{margin:0;color:var(--v2)}
+h1{color:var(--verde);font-size:2.1rem;line-height:1.2;margin:.3em 0}
+h2{color:var(--verde);font-size:1.6rem;margin:1.6em 0 .4em}
+.rotulo{display:inline-block;color:var(--laranja);font-weight:bold;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+nav a{background:var(--v4);color:var(--verde);padding:8px 14px;border-radius:12px;text-decoration:none;font-weight:bold}
+nav a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--laranja);outline-offset:2px}
+.cartao{background:var(--v4);border-radius:18px;padding:20px 24px;margin:16px 0}
+.escuro{background:var(--verde);color:#fff}
+.chamada{border-left:8px solid var(--laranja);background:#fbe9e0;padding:14px 20px;border-radius:12px;font-weight:bold;color:#7a2a08}
+button{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;cursor:pointer}
+button.alt{background:var(--laranja)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+input,select{font-size:1rem;padding:10px;border:2px solid var(--v2);border-radius:10px}
+.caminho{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+.no{flex:1 1 130px;background:#fff;border:3px solid var(--v3);border-radius:14px;padding:10px;text-align:center}
+.no b{display:block;color:var(--verde)}
+.no small{display:block;font-size:.8rem}
+.no.ativo{border-color:var(--laranja);background:#fbe9e0}
+.no.falha{border-style:dashed;border-color:#7a2a08}
+.seta{align-self:center;font-size:1.4rem;color:var(--laranja)}
+.pergunta{margin:14px 0;padding:14px;background:#fff;border:2px solid var(--v3);border-radius:14px}
+.pergunta label{display:block;padding:6px 0}
+.res{font-weight:bold;margin-top:6px}
+.codigo{font-family:"Courier New",monospace;font-size:1.5rem;background:#fff;color:var(--verde);padding:14px;border-radius:12px;word-break:break-all;border:3px solid var(--verde)}
+pre.term{background:var(--verde);color:#fff;padding:16px;border-radius:14px;font-size:.95rem;overflow:auto}
+@media (prefers-reduced-motion:no-preference){.no{transition:background .3s,border-color .3s}}
+
+.prox{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:32px 0}
+.prox a{background:var(--v4);color:var(--verde);padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:bold}
+.lista a{display:block;padding:10px 16px;margin:6px 0;background:var(--v4);border-radius:12px;color:var(--verde);text-decoration:none}
+.lista a small{display:block;color:var(--texto);font-weight:normal}
+.constr{border:3px dashed var(--v2);border-radius:18px;padding:16px 20px;color:var(--texto)}
+
+/* visual jovem */
+body{font-family:"Segoe UI","Trebuchet MS",Arial,sans-serif}
+.hero{background:linear-gradient(135deg,#0f2a43,#1d4e6e);color:#fff;border-radius:0 0 32px 32px;padding:28px 24px 8px}
+.hero .in{max-width:900px;margin:0 auto}
+.hero a{color:#ffd166}
+.hero h1{color:#fff;font-size:2.6rem}
+.hero p{color:#dff3ff}
+.hero img{width:100%;height:auto;display:block;margin:16px 0 0;border-radius:24px}
+.selo{display:inline-block;background:#ffb703;color:#23190a;font-weight:bold;border-radius:999px;padding:6px 16px;margin-right:8px}
+.faixa{display:flex;align-items:center;gap:14px;border-radius:20px;padding:14px 20px;margin:36px 0 8px;color:#fff;font-weight:bold;font-size:1.3rem}
+.faixa span.n{background:#fff;color:#0f2a43;border-radius:50%;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+.f1{background:#fb5607}.f2{background:#219ebc}.f3{background:#2a9d4a}.f4{background:#7b2cbf}
+.no img{width:76px;height:76px;display:block;margin:0 auto 6px}
+.no{border-width:3px}
+.missao{background:linear-gradient(135deg,#fff3d6,#ffe0cc);border:3px solid #fb5607;border-radius:22px;padding:18px 22px}
+.missao b{color:#b8420f}
+.fato{background:#e8f7ff;border-left:8px solid #219ebc;padding:14px 20px;border-radius:14px}
+.dica{font-size:.95rem}
+main h2{margin-top:.6em}
+nav.partes a{background:#ffd166;color:#23190a}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 1: a rede da minha casa — Redes de Computadores</title>
+  <meta name="description" content="Material de apoio da disciplina de Redes de Computadores do curso Técnico em Informática (IFC Videira).">
+  <link rel="icon" href="../../index_files/logotipo.png">
+  <link rel="stylesheet" href="../../css/basecoat.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <script src="../../js/tema.js"></script>
+  <link rel="stylesheet" href="../../css/acessibilidade.css">
+  <link rel="stylesheet" href="../../css/redes.css">
+  <script src="../../js/acessibilidade.js" defer></script>
+  <script src="../../js/glossario.js" defer></script>
+  <script src="../../js/visao.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="branding" href="../../index.html" aria-label="Voltar para a página inicial">
+        <img id="prof-logo" src="../../index_files/logotipo.png" alt="Logotipo da Professora Angelita Rettore" class="brand-logo-img" onerror="handleLogoError(this)">
+        <div id="prof-logo-fallback" class="brand-logo-fallback" aria-hidden="true">AR</div>
+        <div class="brand-text"><h1>Redes de Computadores</h1><p>Aula 1 · Técnico em Informática</p></div>
+      </a>
+      <div class="control-group" role="group" aria-label="Controles da página">
+      <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+        <span id="theme-icon" aria-hidden="true">🌙</span><span id="theme-label">Escuro</span>
+      </button>
+      </div>
+    </div>
+  </header>
+<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><div class="aula-hero"><div><span class="hero-tag">1º trimestre · A rede da minha casa</span><h2 id="hero-heading" class="hero-title">Como a internet chega até o seu celular?</h2><p class="hero-desc">Em 4 etapas você descobre o caminho do sinal e resolve um problema de verdade.</p><p><span class="selo">Aula 1</span><span class="selo">Missão: consertar a rede da sua casa</span></p><nav class="partes" aria-label="Partes da aula"><a href="#pergunta">1 Pergunta</a><a href="#ver">2 Ver</a><a href="#fazer">3 Fazer</a><a href="#explicar">4 Explicar</a></nav></div><img src="../../img/hero-casa.svg" alt="Ilustração de uma casa com roteador Wi-Fi no teto, ondas de sinal e aparelhos conectados, ligada por um cabo de fibra a uma torre do provedor."></div></div></section><div class="main-content"><div class="aula-corpo"><p id="aviso" class="chamada" role="alert" tabindex="-1" hidden></p><div class="cartao comeco">
+<h3>🎯 Antes de começar</h3>
+<p><b>Tempo:</b> cerca de 40 minutos. <b>Precisa de:</b> o computador do laboratório. Caderno e lápis, se quiser anotar.</p>
+<p><b>Ao final desta aula você vai conseguir:</b></p>
+<ul><li>explicar o que é uma rede, com as suas palavras;</li><li>dizer quais aparelhos fazem parte da rede da sua casa e o que cada um faz;</li><li>seguir o caminho da internet, do provedor até o seu celular;</li><li>usar o comando <code>ping</code> para descobrir <b>onde</b> está um problema.</li></ul>
+<p class="dica">💡 Você não precisa saber nada de redes. Esta página explica tudo desde o zero. Vá na ordem e responda os testes rápidos: eles dão a resposta na hora.</p>
+</div>
+
+<section id="pergunta"><div class="faixa f1"><span class="n">1</span>Pergunta</div>
+<h2>Você usa a internet o dia todo. Mas como ela chega até você?</h2>
+<p>Pense nesta cena: você está assistindo a um vídeo e ele <b>trava</b>. O que você faz? Reinicia o celular? Chega mais perto do roteador? Xinga o provedor?</p>
+<p>Quem trabalha com redes não adivinha. Descobre <b>onde</b> está o problema, com método. É isso que você vai aprender a fazer.</p>
+<p class="missao"><b>🎮 Sua missão nesta aula:</b> receber uma casa só sua, entender como a internet chega nela e descobrir onde está o defeito, usando o comando <code>ping</code>.</p></section>
+
+<section id="ver"><div class="faixa f2"><span class="n">2</span>Ver</div>
+
+<h2>2.1 O que é uma rede?</h2>
+<p>Uma <b>rede de computadores</b> é um grupo de aparelhos <b>ligados entre si</b> para <b>trocar informações</b>. Só isso.</p>
+<div class="analogia"><b>🧩 Analogia:</b> pense num grupo de amigos no aplicativo de mensagens. Cada pessoa tem um celular e todos conversam. A rede de computadores é parecida: cada aparelho é uma "pessoa" e as mensagens são os dados (fotos, vídeos, páginas, jogos).</div>
+<p>Redes existem em todo lugar: a rede da sua casa, a da escola, a do banco, a dos jogos online. A maior de todas é a <b>internet</b>, que é uma rede de redes ligando o mundo inteiro.</p>
+<div class="quiz" data-ok="b" data-msg-ok="Isso! Rede é aparelhos ligados para trocar informações." data-msg-no="Quase. Releia a definição: o que importa é estarem ligados para trocar informações.">
+<p><b>🧪 Teste rápido:</b> qual destas situações é uma rede?</p>
+<button type="button" data-o="a">Um celular desligado dentro da gaveta</button>
+<button type="button" data-o="b">Dois celulares trocando fotos pelo Wi-Fi</button>
+<button type="button" data-o="c">Uma calculadora sozinha</button>
+<p class="fb" aria-live="polite"></p></div>
+
+<h2>2.2 Quem faz parte da rede da sua casa?</h2>
+<p>Quase toda casa tem estes quatro personagens. Clique em cada um para ver o papel dele:</p>
+<details class="papel"><summary>📱 Clientes (celular, notebook, TV, videogame)</summary>
+<p><b>O que fazem:</b> pedem coisas à internet (um vídeo, uma página, uma música) e mostram para você.</p><p><b>🧩 Analogia:</b> são os clientes de um restaurante. Eles pedem; não cozinham.</p></details>
+<details class="papel"><summary>📡 Roteador Wi-Fi</summary>
+<p><b>O que faz:</b> recebe a internet que chega na casa e a <b>distribui</b> para todos os aparelhos, por cabo ou por Wi-Fi. Também decide para qual aparelho vai cada resposta.</p><p><b>🧩 Analogia:</b> é o garçom do restaurante: leva o pedido de cada mesa e traz de volta o prato certo para a mesa certa.</p></details>
+<details class="papel"><summary>📦 ONT (ou modem)</summary>
+<p><b>O que faz:</b> é a caixinha que fica na entrada da casa e <b>recebe o sinal do provedor</b>. Na fibra óptica, o sinal chega como <b>luz</b>, e a ONT transforma essa luz em sinal que o roteador entende.</p><p><b>🧩 Analogia:</b> é o tradutor entre dois países: o provedor "fala luz" e a sua casa "fala cabo de rede".</p></details>
+<details class="papel"><summary>🏢 Provedor de internet</summary>
+<p><b>O que faz:</b> é a empresa que <b>vende</b> o acesso à internet e mantém os cabos e equipamentos na rua.</p><p><b>🧩 Analogia:</b> é a companhia de água. Você paga e a água (internet) chega encanada até sua casa.</p></details>
+<div class="quiz" data-ok="c" data-msg-ok="Correto! O roteador é o 'garçom' que leva e traz os dados de cada aparelho." data-msg-no="Releia o roteador: ele distribui a conexão entre os aparelhos.">
+<p><b>🧪 Teste rápido:</b> qual aparelho distribui a internet para todos os outros da casa?</p>
+<button type="button" data-o="a">A televisão</button><button type="button" data-o="b">O provedor</button><button type="button" data-o="c">O roteador</button>
+<p class="fb" aria-live="polite"></p></div>
+
+<h2>2.3 O caminho da internet, do provedor até você</h2>
+<p>Quando você abre um vídeo, o pedido sai do seu aparelho, <b>passa por cada etapa</b> e volta com a resposta. Aperte o botão e acompanhe:</p>
+<div class="caminho" id="caminho" role="list">
+<div class="no" role="listitem"><img src="../../img/icone-aparelhos.svg" alt=""><b>5. Aparelho</b><small>celular, TV, notebook</small></div><span class="seta" aria-hidden="true">→</span>
+<div class="no" role="listitem"><img src="../../img/icone-roteador.svg" alt=""><b>4. Roteador</b><small>distribui por cabo e Wi-Fi</small></div><span class="seta" aria-hidden="true">→</span>
+<div class="no" role="listitem"><img src="../../img/icone-ont.svg" alt=""><b>3. ONT</b><small>troca luz por sinal de rede</small></div><span class="seta" aria-hidden="true">→</span>
+<div class="no" role="listitem"><img src="../../img/icone-fibra.svg" alt=""><b>2. Fibra óptica</b><small>cabo de luz até a casa</small></div><span class="seta" aria-hidden="true">→</span>
+<div class="no" role="listitem"><img src="../../img/icone-provedor.svg" alt=""><b>1. Provedor</b><small>vende o acesso</small></div></div>
+<button type="button" id="btnAnima" class="alt">▶ Enviar pedido</button> <button type="button" id="btnReinicia">↺ Reiniciar</button>
+<p id="narr" class="res" aria-live="polite"></p>
+<h3>Se uma etapa quebra, o que você percebe?</h3>
+<table class="tab"><thead><tr><th>Etapa com defeito</th><th>O que acontece na casa</th></tr></thead><tbody>
+<tr><td>5. Aparelho</td><td>Só aquele aparelho fica sem internet; os outros funcionam.</td></tr>
+<tr><td>4. Roteador</td><td>Todos os aparelhos ficam sem internet, até os de cabo.</td></tr>
+<tr><td>3. ONT ou 2. Fibra</td><td>A luz da ONT fica vermelha ou apagada; ninguém navega.</td></tr>
+<tr><td>1. Provedor</td><td>A internet cai no bairro todo; o provedor avisa ou os vizinhos também reclamam.</td></tr></tbody></table>
+<p class="fato"><b>Regra de ouro:</b> primeiro descubra <b>qual etapa</b> está com problema. Só depois mexa em alguma coisa. Quem reinicia tudo sem entender perde tempo e esconde a causa.</p>
+
+<h2>2.4 Cabo ou Wi-Fi?</h2>
+<p>O roteador entrega a internet de dois jeitos:</p>
+<table class="tab"><thead><tr><th></th><th>📶 Wi-Fi</th><th>🔌 Cabo de rede</th></tr></thead><tbody>
+<tr><td><b>Vantagem</b></td><td>Sem fios; dá para andar pela casa.</td><td>Mais estável e geralmente mais rápido.</td></tr>
+<tr><td><b>Desvantagem</b></td><td>Paredes e distância enfraquecem o sinal.</td><td>Precisa de cabo até o aparelho.</td></tr>
+<tr><td><b>Bom para</b></td><td>Celular, tablet, notebook.</td><td>Computador de mesa, TV, videogame.</td></tr></tbody></table>
+
+<h2>2.5 Todo aparelho tem um endereço</h2>
+<p>Para a resposta chegar no aparelho certo, cada um tem um <b>endereço</b>, chamado <b>endereço IP</b>. Ele parece com isto: <code>192.168.0.1</code> (quatro números separados por pontos).</p>
+<div class="analogia"><b>🧩 Analogia:</b> é o endereço da sua casa na rua. Sem ele, o carteiro não sabe onde entregar. O roteador tem o dele, e cada aparelho recebe o seu.</div>
+<p>Nas próximas aulas você aprende a ler e configurar esses números. Hoje basta saber: <b>IP = endereço do aparelho na rede</b>.</p>
+
+<h2>2.6 O comando ping: "você está aí?"</h2>
+<p>O <code>ping</code> é o "alô?" das redes. Um aparelho manda uma mensagem curta a outro e espera a resposta. Se responde, o caminho entre os dois está funcionando, e o <b>tempo</b> mostra a velocidade (em milissegundos, <code>ms</code>).</p>
+<pre class="term">$ ping 192.168.0.1
+Resposta de 192.168.0.1: bytes=32 tempo=2ms TTL=64
+Resposta de 192.168.0.1: bytes=32 tempo=3ms TTL=64
+<span class="semresp">Esgotado o tempo limite do pedido.</span>   ← sem resposta: problema!</pre>
+<p class="fato"><b>Como ler:</b> "Resposta de..." = deu certo. "Esgotado o tempo limite" = ninguém respondeu. Se não respondeu, o defeito está <b>entre</b> os dois aparelhos testados.</p>
+<div class="quiz" data-ok="a" data-msg-ok="Exato! Sem resposta, o defeito está no caminho entre os dois." data-msg-no="Pense: se ninguém responde, o caminho entre os dois está falhando.">
+<p><b>🧪 Teste rápido:</b> o ping do seu celular para o roteador não teve resposta. O que isso indica?</p>
+<button type="button" data-o="a">Problema entre o celular e o roteador</button><button type="button" data-o="b">A internet está rápida demais</button><button type="button" data-o="c">O provedor mudou de nome</button>
+<p class="fb" aria-live="polite"></p></div>
+
+<h2>2.7 Glossário rápido</h2>
+<details class="papel"><summary>Ver os termos da aula</summary>
+<dl><dt>Rede</dt><dd>Aparelhos ligados para trocar informações.</dd><dt>Internet</dt><dd>Rede mundial que liga milhões de redes.</dd><dt>Cliente</dt><dd>Aparelho que pede e usa a internet.</dd><dt>Roteador</dt><dd>Distribui a internet entre os aparelhos da casa.</dd><dt>ONT / modem</dt><dd>Recebe o sinal do provedor e o converte para a casa.</dd><dt>Provedor</dt><dd>Empresa que vende o acesso à internet.</dd><dt>Fibra óptica</dt><dd>Cabo fino que leva dados na forma de luz.</dd><dt>Wi-Fi</dt><dd>Conexão sem fio entre aparelho e roteador.</dd><dt>Endereço IP</dt><dd>Endereço de um aparelho dentro da rede.</dd><dt>Ping</dt><dd>Teste que pergunta "você está aí?" e mede o tempo da resposta.</dd></dl></details>
+
+<h2>2.8 Resumo (a cola da aula)</h2>
+<ol class="resumo"><li>Rede = aparelhos ligados para trocar informações.</li><li>A internet chega por: provedor → fibra → ONT → roteador → aparelhos.</li><li>O roteador distribui a conexão, por Wi-Fi ou cabo.</li><li>Todo aparelho tem um endereço IP.</li><li>O <code>ping</code> mostra se existe caminho entre dois aparelhos.</li></ol>
+</section>
+
+<section id="fazer"><div class="faixa f3"><span class="n">3</span>Fazer</div>
+<h2>Sua missão: consertar a rede da sua casa</h2>
+<p>Siga os passos <b>na ordem</b>. Marque cada um quando terminar.</p>
+<ol class="passos">
+<li><label><input type="checkbox" class="chk"> <b>Passo 1:</b> digite sua matrícula e gere a sua casa (abaixo).</label></li>
+<li><label><input type="checkbox" class="chk"> <b>Passo 2:</b> monte na tela o caminho da internet, na ordem certa, do aparelho até o provedor (logo abaixo do simulador).</label></li>
+<li><label><input type="checkbox" class="chk"> <b>Passo 3:</b> use o simulador de ping, testando pelo menos <b>três combinações</b> de aparelho e destino.</label></li>
+<li><label><input type="checkbox" class="chk"> <b>Passo 4:</b> escolha onde está o problema.</label></li>
+<li><label><input type="checkbox" class="chk"> <b>Passo 5:</b> responda o teste final e copie o seu código de conclusão para o Moodle.</label></li></ol>
+
+<div class="cartao"><label for="mat"><b>Passo 1.</b> Digite sua matrícula (só números):</label><br><input id="mat" inputmode="numeric" autocomplete="off"> <button type="button" id="btnMat" class="alt">Gerar minha casa</button></div>
+
+<div id="atividade" hidden>
+<p>Esta casa foi gerada <b>só para você</b>. O colega do lado recebe uma diferente.</p>
+<div class="cartao" id="dados"></div>
+<h3>Simulador de ping</h3>
+<p>Escolha de qual aparelho você quer testar e para onde. Veja a resposta e <b>pense</b> como um técnico.</p>
+<div class="cartao sim">
+<label for="de">De:</label> <select id="de"></select>
+<label for="para">Para:</label> <select id="para"></select>
+<button type="button" id="btnPing" class="alt">▶ Executar ping</button>
+<pre class="term" id="saida" aria-live="polite">Aguardando teste...</pre>
+<p class="res" id="contador">Testes diferentes feitos: 0 de 3</p></div>
+<div class="fato"><b>💡 Dica de técnico:</b> compare os resultados. Qual aparelho funciona e qual não? Quem consegue falar com o roteador? Quem consegue falar com a internet?</div>
+<fieldset class="pergunta"><legend><b>Passo 4.</b> Onde está o problema?</legend>
+<label><input type="radio" name="loc" value="dentro"> Dentro de casa (etapas 4 e 5)</label>
+<label><input type="radio" name="loc" value="fora"> Fora de casa (etapas 1 a 3)</label></fieldset>
+<h3>Monte o caminho da internet</h3>
+<p>Em cada lista, escolha o que vem em cada posição, <b>começando pelo aparelho</b> e terminando no provedor.</p>
+<div class="cartao" id="montar">
+<p><label>1º <select class="mp"></select></label> → <label>2º <select class="mp"></select></label> → <label>3º <select class="mp"></select></label> → <label>4º <select class="mp"></select></label> → <label>5º <select class="mp"></select></label></p>
+<button type="button" id="btnMontar" class="alt">Conferir o caminho</button> <span id="fbMontar" role="status" aria-live="polite"></span></div>
+<details class="papel"><summary>🆘 Travou? Veja uma ajuda</summary><p>Se o ping para o <b>roteador</b> funciona mas o ping para a <b>internet</b> não, o defeito está depois do roteador (fora de casa). Se um aparelho não fala nem com o roteador, o defeito está entre ele e o roteador (dentro de casa).</p></details></div></section>
+
+<section id="explicar" hidden><div class="faixa f4"><span class="n">4</span>Explicar</div>
+<h2>Teste final</h2>
+<p>Responda e veja o resultado na hora. Cada pergunta vale 1 ponto.</p>
+<div class="quiz pont" data-ok="b" data-msg-ok="Certo! O roteador distribui a conexão entre os aparelhos." data-msg-no="O roteador distribui a conexão. Quem vende o acesso é o provedor.">
+<p><b>1.</b> O que o roteador faz?</p>
+<button type="button" data-o="a">Vende o acesso à internet</button><button type="button" data-o="b">Distribui a conexão entre os aparelhos</button><button type="button" data-o="c">Troca luz por sinal de rede</button><p class="fb" aria-live="polite"></p></div>
+<div class="quiz pont" data-ok="b" data-msg-ok="Certo! A ONT recebe o sinal do provedor." data-msg-no="Quem recebe o sinal do provedor na casa é a ONT (ou modem).">
+<p><b>2.</b> Qual aparelho recebe o sinal do provedor na sua casa?</p>
+<button type="button" data-o="a">Celular</button><button type="button" data-o="b">ONT ou modem</button><button type="button" data-o="c">Televisão</button><p class="fb" aria-live="polite"></p></div>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo! Sem resposta, o defeito está entre os dois aparelhos testados." data-msg-no="Sem resposta, o defeito está entre os dois aparelhos testados.">
+<p><b>3.</b> Um ping sem resposta indica que...</p>
+<button type="button" data-o="a">o problema está entre os dois aparelhos testados</button><button type="button" data-o="b">a internet está muito rápida</button><button type="button" data-o="c">o roteador está desligado em todas as casas</button><p class="fb" aria-live="polite"></p></div>
+<div class="quiz pont" data-ok="c" data-msg-ok="Certo! Se só o notebook de cabo falha, o problema é entre ele e o roteador (cabo ou porta)." data-msg-no="Se só o notebook de cabo falha e o Wi-Fi funciona, o roteador e a internet estão bem: o defeito é o cabo ou a porta do notebook.">
+<p><b>4.</b> O celular no Wi-Fi navega normalmente, mas o notebook ligado por cabo está sem internet. Onde está o defeito?</p>
+<button type="button" data-o="a">No provedor</button><button type="button" data-o="b">Na fibra óptica</button><button type="button" data-o="c">Entre o notebook e o roteador (cabo ou porta)</button><p class="fb" aria-live="polite"></p></div>
+<div class="quiz pont" data-ok="b" data-msg-ok="Certo! A fibra leva os dados como luz." data-msg-no="A fibra óptica leva os dados na forma de luz.">
+<p><b>5.</b> Como a fibra óptica leva a internet até a casa?</p>
+<button type="button" data-o="a">Como ondas de rádio</button><button type="button" data-o="b">Como luz</button><button type="button" data-o="c">Como eletricidade da tomada</button><p class="fb" aria-live="polite"></p></div>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo! O endereço IP identifica o aparelho na rede." data-msg-no="O endereço IP é como o endereço da casa: identifica o aparelho na rede.">
+<p><b>6.</b> Para que serve o endereço IP?</p>
+<button type="button" data-o="a">Identificar cada aparelho na rede</button><button type="button" data-o="b">Aumentar a velocidade do Wi-Fi</button><button type="button" data-o="c">Desligar o roteador</button><p class="fb" aria-live="polite"></p></div>
+<button type="button" id="btnFim" class="alt">Ver meu resultado</button>
+<div id="final" hidden><p id="resumo" class="res"></p><p>Seu código de conclusão (copie e cole no Moodle):</p><div class="codigo" id="codigo" tabindex="0"></div>
+<p><button type="button" id="btnCopiar" class="alt">Copiar código</button> <span id="fbCopiar" role="status" aria-live="polite"></span></p><p class="dica">A matrícula que vale é a que você digitou na parte "Fazer" (<b id="matUsada"></b>).</p>
+<p class="dica">Cole o código no Moodle. Ele mostra quem você é (pela matrícula) e quantos pontos fez. As suas escolhas na aula, como o caminho montado e o defeito encontrado, entram na conta dos pontos.</p></div></section>
+<nav class="prox" aria-label="Aula anterior e próxima"><span></span><a href="../../aulas/t1/aula02.html">Próxima aula: OSI e TCP/IP como mapa de diagnóstico →</a></nav></div></div></main>
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+      <p class="footer-brand">Redes de Computadores · Profª Angelita Rettore de Araujo</p>
+      <p class="footer-pill">IFC Campus Videira</p>
+      <p class="footer-year">© 2027 · Técnico em Informática</p>
+    </div>
+  </footer>
+<script src="../../js/validacao.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+function aviso(t){const e=$("#aviso");e.textContent=t;e.hidden=false;e.focus();}
+// quizzes
+document.querySelectorAll('.quiz').forEach(q=>{
+  q.querySelectorAll('button[data-o]').forEach(b=>b.addEventListener('click',()=>{
+    const ok=b.dataset.o===q.dataset.ok;
+    q.querySelectorAll('button[data-o]').forEach(x=>x.classList.remove('certo','errado'));
+    b.classList.add(ok?'certo':'errado');
+    q.dataset.res=ok?'1':'0';
+    q.querySelector('.fb').textContent=(ok?'✅ ':'❌ ')+(ok?q.dataset.msgOk:q.dataset.msgNo);
+  }));
+});
+// animação
+const nos=[...document.querySelectorAll('#caminho .no')];
+const passos=[[0,"O celular pede uma página."],[1,"O roteador recebe o pedido e o repassa."],[2,"A ONT transforma o sinal de rede em luz."],[3,"A luz viaja pela fibra até o provedor."],[4,"O provedor encontra a página na internet."],[3,"A resposta volta pela fibra."],[2,"A ONT transforma a luz em sinal de rede."],[1,"O roteador entrega a resposta."],[0,"O celular mostra a página. Pronto!"]];
+let timer=null;
+function limpa(){nos.forEach(n=>n.classList.remove('ativo'));}
+function anima(){clearInterval(timer);let i=0;timer=setInterval(()=>{limpa();if(i>=passos.length){clearInterval(timer);return;}nos[passos[i][0]].classList.add('ativo');$('#narr').textContent=(i+1)+". "+passos[i][1];i++;},1400);}
+$('#btnAnima').onclick=anima;$('#btnReinicia').onclick=()=>{clearInterval(timer);limpa();$('#narr').textContent="";};
+// atividade individual
+const pool=["Celular da mãe","Celular do pai","Notebook","TV da sala","Videogame","Tablet","Câmera de segurança","Impressora"];
+const cenarios=[
+ {r:"fora", desc:"internet_off"},{r:"dentro",desc:"cabo_off"},{r:"dentro",desc:"wifi_off"}];
+let S=null;
+function resultado(S,de,para){ // true = responde
+  const dev=S.devs[de]; const sc=S.sc;
+  if(sc===0) return para==="rot"; // roteador ok, internet falha
+  if(sc===1) return dev.cabo? false : true; // aparelhos de cabo não falam com nada
+  return dev.cabo? true : false; // wi-fi falha
+}
+$('#btnMat').onclick=()=>{
+ const m=$('#mat').value.trim(); if(!/^\d{4,}$/.test(m)){aviso("Digite sua matrícula (somente números).");return;}
+ const seed=semente(m); const ip="192.168."+(seed%200+10)+".1"; const sc=seed%3;
+ const idx=[...pool.keys()].sort((a,b)=>hash32(pool[a]+m+SAL)-hash32(pool[b]+m+SAL)).slice(0,4);
+ const devs=idx.map((k,j)=>({nome:pool[k],cabo:j===0?true:(j===1?false:!!((seed>>j)&1))}));
+ S={m,ip,sc,devs,feitos:new Set(),seed};
+ $('#dados').innerHTML="<b>Roteador da sua casa:</b> <code>"+ip+"</code><br><b>Aparelhos:</b><ul>"+devs.map(d=>"<li>"+d.nome+" — "+(d.cabo?"🔌 cabo":"📶 Wi-Fi")+"</li>").join("")+"</ul>";
+ $('#de').innerHTML=devs.map((d,i)=>"<option value='"+i+"'>"+d.nome+"</option>").join("");
+ $('#para').innerHTML="<option value='rot'>Roteador ("+ip+")</option><option value='net'>Internet (8.8.8.8)</option>";
+ $('#saida').textContent="Aguardando teste..."; $('#contador').textContent="Testes diferentes feitos: 0 de 3";
+ $('#atividade').hidden=false;$('#explicar').hidden=false;$('#atividade').scrollIntoView({behavior:'smooth'});
+};
+$('#btnPing').onclick=()=>{
+ if(!S){return;} const de=+$('#de').value, para=$('#para').value;
+ const alvo=para==='rot'?S.ip:'8.8.8.8'; const ok=resultado(S,de,para);
+ S.feitos.add(de+'|'+para);
+ let t="$ ping "+alvo+"   (a partir de: "+S.devs[de].nome+")\n";
+ for(let i=0;i<3;i++) t+= ok? "Resposta de "+alvo+": bytes=32 tempo="+(2+((S.seed>>i)&3))+"ms TTL=64\n" : "Esgotado o tempo limite do pedido.\n";
+ t+= ok? "\n✅ Respondeu: existe caminho entre os dois." : "\n❌ Não respondeu: há um defeito no caminho.";
+ $('#saida').textContent=t;
+ $('#contador').textContent="Testes diferentes feitos: "+Math.min(S.feitos.size,3)+" de 3"+(S.feitos.size>=3?" ✔":"");
+};
+const ORD=["Aparelho (celular, notebook)","Roteador","ONT","Fibra óptica","Provedor"];
+const sels=[...document.querySelectorAll('select.mp')];
+sels.forEach((s,i)=>{s.innerHTML='<option value="">escolha...</option>'+[...ORD].map((o,k)=>[o,(k*3+i)%5]).sort((a,b)=>a[1]-b[1]).map(x=>'<option value="'+x[0]+'">'+x[0]+'</option>').join('');});
+let caminhoOk=false;
+$('#btnMontar').onclick=()=>{
+ const v=sels.map(s=>s.value);
+ if(v.some(x=>!x)){$('#fbMontar').textContent="Escolha as 5 posições.";return;}
+ caminhoOk=v.every((x,i)=>x===ORD[i]);
+ $('#fbMontar').textContent=caminhoOk?"✔ Caminho certo!":"✖ A ordem ainda não está certa. Dica: o sinal sai do aparelho e passa pelo roteador antes de chegar na ONT.";
+ caminhoFeito=true;
+};
+let caminhoFeito=false;
+$('#btnCopiar').onclick=()=>{const c=$('#codigo').textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{$('#fbCopiar').textContent='✔ Código copiado.';},()=>{const r=document.createRange();r.selectNodeContents($('#codigo'));const se=getSelection();se.removeAllRanges();se.addRange(r);$('#fbCopiar').textContent='Código selecionado: aperte Ctrl+C.';});};
+$('#btnFim').onclick=()=>{
+ if(!S){aviso("Gere sua casa primeiro, na parte Fazer.");return;}
+ if(S.feitos.size<3){aviso("Faça pelo menos 3 testes diferentes no simulador de ping.");return;}
+ const loc=(document.querySelector('input[name=loc]:checked')||{}).value;
+ if(!loc){aviso("Escolha onde está o problema, na parte Fazer.");return;}
+ const qs=[...document.querySelectorAll('.quiz.pont')];
+ if(!caminhoFeito){aviso("Monte o caminho da internet e clique em Conferir o caminho, na parte Fazer.");return;}
+ if(qs.some(q=>q.dataset.res===undefined)){aviso("Responda todas as 6 perguntas do teste final.");return;}
+ const pts=(caminhoOk?1:0)+(loc===(S.sc===0?'fora':'dentro')?1:0)+qs.filter(q=>q.dataset.res==='1').length;
+ $('#resumo').textContent="Você fez "+pts+" de 8 pontos. "+(pts<8?"Releia o que errou: o código vale com o resultado final.":"Perfeito!");
+ $('#codigo').textContent=codigoConclusao(S.m,"A1",pts);$('#matUsada').textContent=S.m;$('#final').hidden=false;$('#final').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Arquivos antigos do site (primeira versao). Nao sao usados pelo site atual.
+Pode excluir esta pasta quando quiser.
