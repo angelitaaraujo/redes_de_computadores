@@ -73,7 +73,21 @@
 <button type="button" data-o="a">A televisão</button><button type="button" data-o="b">O provedor</button><button type="button" data-o="c">O roteador</button>
 <p class="fb" aria-live="polite"></p></div>
 
-<h2>2.3 O caminho da internet, do provedor até você</h2>
+<h2>2.3 Dentro de uma rede: quem é quem</h2>
+<p>Toda rede, de uma casa até a internet inteira, é feita de <b>quatro coisas</b>. Vale decorar as quatro:</p>
+<div class="cartoes">
+<details class="papel" open><summary>📱 1. Dispositivos finais (hosts)</summary><p>São os aparelhos que ficam na <b>ponta</b> da rede e que as pessoas usam: celular, notebook, TV, videogame. Hoje também são "aparelhos inteligentes": geladeira, lâmpada, câmera de segurança, relógio e até óculos conectados.</p></details>
+<details class="papel" open><summary>📦 2. Dispositivos intermediários</summary><p>Ficam <b>no meio do caminho</b> e levam a informação de um lado a outro: <b>roteadores</b> e <b>switches</b>. Você quase nunca mexe neles, mas sem eles nada chega.</p></details>
+<details class="papel" open><summary>🔌 3. Enlaces (os caminhos)</summary><p>É por onde o sinal anda: <b>cabo de rede</b>, <b>fibra óptica</b> (luz) ou <b>ondas de rádio</b> (Wi-Fi).</p></details>
+<details class="papel" open><summary>📜 4. Protocolos (as regras)</summary><p>Parte invisível da rede. São as <b>regras de conversa</b> entre os aparelhos, como um idioma que todos precisam falar. As regras da internet são escritas em documentos públicos chamados <b>RFC</b> e organizadas por um grupo chamado <b>IETF</b>.</p></details>
+</div>
+<p class="fato"><b>Resumindo:</b> a <b>internet</b> é uma <b>rede de redes</b>. Cada provedor tem a sua rede, e todas elas se ligam entre si. Por isso você consegue abrir um site que está em outro país.</p>
+<div class="quiz" data-ok="b" data-msg-ok="Certo! O roteador fica no meio do caminho: é um dispositivo intermediário." data-msg-no="Pense: quem fica na ponta é o aparelho que você usa. O que fica no meio do caminho é o roteador.">
+<p><b>🧪 Teste rápido:</b> qual destes é um dispositivo <b>intermediário</b>?</p>
+<button type="button" data-o="a">O celular</button><button type="button" data-o="b">O roteador</button><button type="button" data-o="c">A geladeira inteligente</button>
+<p class="fb" aria-live="polite"></p></div>
+
+<h2>2.4 O caminho da internet, do provedor até você</h2>
 <p>Quando você abre um vídeo, o pedido sai do seu aparelho, <b>passa por cada etapa</b> e volta com a resposta. Aperte o botão e acompanhe:</p>
 <div class="caminho" id="caminho" role="list">
 <div class="no" role="listitem"><img src="../../img/icone-aparelhos.svg" alt=""><b>5. Aparelho</b><small>celular, TV, notebook</small></div><span class="seta" aria-hidden="true">→</span>
@@ -91,19 +105,19 @@
 <tr><td>1. Provedor</td><td>A internet cai no bairro todo; o provedor avisa ou os vizinhos também reclamam.</td></tr></tbody></table>
 <p class="fato"><b>Regra de ouro:</b> primeiro descubra <b>qual etapa</b> está com problema. Só depois mexa em alguma coisa. Quem reinicia tudo sem entender perde tempo e esconde a causa.</p>
 
-<h2>2.4 Cabo ou Wi-Fi?</h2>
+<h2>2.5 Cabo ou Wi-Fi?</h2>
 <p>O roteador entrega a internet de dois jeitos:</p>
 <table class="tab"><thead><tr><th></th><th>📶 Wi-Fi</th><th>🔌 Cabo de rede</th></tr></thead><tbody>
 <tr><td><b>Vantagem</b></td><td>Sem fios; dá para andar pela casa.</td><td>Mais estável e geralmente mais rápido.</td></tr>
 <tr><td><b>Desvantagem</b></td><td>Paredes e distância enfraquecem o sinal.</td><td>Precisa de cabo até o aparelho.</td></tr>
 <tr><td><b>Bom para</b></td><td>Celular, tablet, notebook.</td><td>Computador de mesa, TV, videogame.</td></tr></tbody></table>
 
-<h2>2.5 Todo aparelho tem um endereço</h2>
+<h2>2.6 Todo aparelho tem um endereço</h2>
 <p>Para a resposta chegar no aparelho certo, cada um tem um <b>endereço</b>, chamado <b>endereço IP</b>. Ele parece com isto: <code>192.168.0.1</code> (quatro números separados por pontos).</p>
 <div class="analogia"><b>🧩 Analogia:</b> é o endereço da sua casa na rua. Sem ele, o carteiro não sabe onde entregar. O roteador tem o dele, e cada aparelho recebe o seu.</div>
 <p>Nas próximas aulas você aprende a ler e configurar esses números. Hoje basta saber: <b>IP = endereço do aparelho na rede</b>.</p>
 
-<h2>2.6 O comando ping: "você está aí?"</h2>
+<h2>2.7 O comando ping: "você está aí?"</h2>
 <p>O <code>ping</code> é o "alô?" das redes. Um aparelho manda uma mensagem curta a outro e espera a resposta. Se responde, o caminho entre os dois está funcionando, e o <b>tempo</b> mostra a velocidade (em milissegundos, <code>ms</code>).</p>
 <pre class="term">$ ping 192.168.0.1
 Resposta de 192.168.0.1: bytes=32 tempo=2ms TTL=64
@@ -115,11 +129,11 @@ Resposta de 192.168.0.1: bytes=32 tempo=3ms TTL=64
 <button type="button" data-o="a">Problema entre o celular e o roteador</button><button type="button" data-o="b">A internet está rápida demais</button><button type="button" data-o="c">O provedor mudou de nome</button>
 <p class="fb" aria-live="polite"></p></div>
 
-<h2>2.7 Glossário rápido</h2>
+<h2>2.8 Glossário rápido</h2>
 <details class="papel"><summary>Ver os termos da aula</summary>
 <dl><dt>Rede</dt><dd>Aparelhos ligados para trocar informações.</dd><dt>Internet</dt><dd>Rede mundial que liga milhões de redes.</dd><dt>Cliente</dt><dd>Aparelho que pede e usa a internet.</dd><dt>Roteador</dt><dd>Distribui a internet entre os aparelhos da casa.</dd><dt>ONT / modem</dt><dd>Recebe o sinal do provedor e o converte para a casa.</dd><dt>Provedor</dt><dd>Empresa que vende o acesso à internet.</dd><dt>Fibra óptica</dt><dd>Cabo fino que leva dados na forma de luz.</dd><dt>Wi-Fi</dt><dd>Conexão sem fio entre aparelho e roteador.</dd><dt>Endereço IP</dt><dd>Endereço de um aparelho dentro da rede.</dd><dt>Ping</dt><dd>Teste que pergunta "você está aí?" e mede o tempo da resposta.</dd></dl></details>
 
-<h2>2.8 Resumo (a cola da aula)</h2>
+<h2>2.9 Resumo (a cola da aula)</h2>
 <ol class="resumo"><li>Rede = aparelhos ligados para trocar informações.</li><li>A internet chega por: provedor → fibra → ONT → roteador → aparelhos.</li><li>O roteador distribui a conexão, por Wi-Fi ou cabo.</li><li>Todo aparelho tem um endereço IP.</li><li>O <code>ping</code> mostra se existe caminho entre dois aparelhos.</li></ol>
 </section>
 

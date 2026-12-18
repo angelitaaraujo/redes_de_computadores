@@ -5,6 +5,10 @@
   'use strict';
   var MAX = 5; // quantas vezes por página cada termo é marcado
   var TERMOS = [
+    { id: 'host', nomes: ['dispositivo final', 'dispositivos finais', 'hosts', 'host'], oque: 'Aparelho que fica na ponta da rede e que as pessoas usam, como celular, notebook, TV ou câmera.', serve: 'Para pedir e receber informações pela rede.' },
+    { id: 'rfc', nomes: ['RFC'], oque: 'Documento público que descreve uma regra (protocolo) da internet.', serve: 'Para que todos os fabricantes e programas sigam as mesmas regras.' },
+    { id: 'ietf', nomes: ['IETF'], oque: 'Grupo de pessoas e empresas que organiza e escreve as regras da internet.', serve: 'Para manter a internet funcionando igual em qualquer lugar.' },
+    { id: 'enlace', nomes: ['enlace', 'enlaces'], oque: 'O caminho por onde o sinal passa entre dois aparelhos: cabo, fibra ou ondas de rádio.', serve: 'Para levar a informação de um ponto ao outro.' },
     { id: 'rede', nomes: ['rede de computadores', 'redes de computadores', 'rede', 'redes'], oque: 'Um grupo de aparelhos ligados entre si.', serve: 'Para trocar informações: mensagens, fotos, vídeos, páginas e jogos.' },
     { id: 'internet', nomes: ['internet'], oque: 'A maior rede do mundo: uma rede que liga milhões de outras redes.', serve: 'Para você acessar sites, vídeos, jogos e aplicativos de qualquer lugar.' },
     { id: 'cliente', nomes: ['cliente', 'clientes'], oque: 'Aparelho que usa a rede, como celular, notebook, TV ou videogame.', serve: 'Ele pede coisas à rede (uma página, um vídeo) e mostra o resultado para você.' },
