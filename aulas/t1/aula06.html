@@ -88,7 +88,7 @@ const AULA={cod:"A6",total:2};
 
 let feito=false;
 const pos=(n)=>n;
-AULA.gerar=S=>{ const h=S.seed; S.R=10+(h%200); S.tipo=['ip','gw','dns'][(h>>8)%3]; S.pc=20+((h>>12)%60);
+AULA.gerar=S=>{ const h=S.seed; S.R=10+(h%200); S.tipo=['ip','gw','dns'][(h>>>8)%3]; S.pc=20+((h>>>12)%60);
  const rot='192.168.'+S.R+'.1'; S.rot=rot; let ip='192.168.'+S.R+'.'+S.pc, gw=rot, dns=rot;
  if(S.tipo==='ip') ip='192.168.'+(S.R+1)+'.'+S.pc;
  if(S.tipo==='gw') gw='192.168.'+S.R+'.254';

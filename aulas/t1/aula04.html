@@ -78,8 +78,8 @@ const AULA={cod:"A4",total:3};
 
 const PASSOS=["Decapar a capa externa (cerca de 3 cm)","Destrançar e alinhar os 8 fios na ordem do padrão","Cortar as pontas retas, com cerca de 1,2 cm","Encaixar os fios no RJ-45 até o fundo","Crimpar com o alicate","Testar o cabo no testador"];
 let feito=false;
-AULA.gerar=S=>{ const h=S.seed; S.tipo=(h&1)?'a':'t'; S.k=1+((h>>3)%8);
- if(S.tipo==='t'){ const x=1+((h>>6)%7); S.x=x; S.y=x+1+((h>>9)%(8-x)); } 
+AULA.gerar=S=>{ const h=S.seed; S.tipo=(h&1)?'a':'t'; S.k=1+((h>>>3)%8);
+ if(S.tipo==='t'){ const x=1+((h>>>6)%7); S.x=x; S.y=x+1+((h>>>9)%(8-x)); } 
  let t=''; for(let i=1;i<=8;i++){ let r=i; if(S.tipo==='a'&&i===S.k) r='— (não acendeu)'; if(S.tipo==='t'){ if(i===S.x) r=S.y; else if(i===S.y) r=S.x; } t+='Ponta A pino '+i+'  →  acendeu na ponta B: '+r+'\n'; }
  $('#tester').textContent=t;
  const ops='<option value="">escolha...</option>'+[1,2,3,4,5,6,7,8].map(i=>'<option value="'+i+'">'+i+'</option>').join('');

@@ -91,7 +91,7 @@ const CORES=["branco/verde","verde","branco/laranja","azul","branco/azul","laran
 const PA=[0,1,2,3,4,5,6,7], PB=[2,5,0,3,4,1,6,7];
 const CASOS=[["um computador","um switch","d"],["um computador","um roteador","d"],["dois computadores","","c"],["um switch","outro switch","c"],["um notebook","um switch","d"],["dois switches","","c"]];
 let feito=false;
-AULA.gerar=S=>{ const h=S.seed; S.pad=(h&1)?'B':'A'; S.caso=CASOS[(h>>3)%CASOS.length]; feito=false;
+AULA.gerar=S=>{ const h=S.seed; S.pad=(h&1)?'B':'A'; S.caso=CASOS[(h>>>3)%CASOS.length]; feito=false;
  const c=S.caso; const par=c[1]?c[0]+' e '+c[1]:c[0]+' (os dois iguais)';
  $('#enun').innerHTML='<p>Você precisa ligar <b>'+(c[1]?c[0]+' a '+c[1]:'dois '+c[0].replace('dois ',''))+'</b>.</p><p>A <b>ponta 1</b> já foi montada no padrão <b>T568'+S.pad+'</b>. Escolha o tipo de cabo e monte a <b>ponta 2</b>.</p>';
  const o1=(S.pad==='A'?PA:PB);

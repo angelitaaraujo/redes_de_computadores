@@ -102,7 +102,7 @@ function atualizaFig(){const m=+$('#cMeu').value,a=+$('#cV1').value,b=+$('#cV2')
 const SEG=["Rede aberta, sem senha","WEP com senha curta","WPA2 com senha '12345678'","WPA3 com senha longa e única"];
 const FX=[["Videogame no quarto ao lado do roteador, sem paredes no meio.",1],["Câmera no fundo do quintal, atravessando duas paredes.",0],["Lâmpada inteligente no corredor (só funciona em 2,4 GHz).",0],["Notebook na mesma sala do roteador, em videochamada.",1],["Sensor da horta, a 25 metros da casa.",0],["TV 4K a 3 metros do roteador.",1]];
 let feito=false;
-AULA.gerar=S=>{ const h=S.seed; S.viz=[]; for(let i=0;i<5;i++) S.viz.push(1+((h>>(i*4))%11)); S.sc=[1,6,11].map(t=>S.viz.filter(v=>Math.abs(v-t)<5).length); S.min=Math.min(...S.sc);
+AULA.gerar=S=>{ const h=S.seed; S.viz=[]; for(let i=0;i<5;i++) S.viz.push(1+((h>>>(i*4))%11)); S.sc=[1,6,11].map(t=>S.viz.filter(v=>Math.abs(v-t)<5).length); S.min=Math.min(...S.sc);
  $('#viz').textContent=S.viz.join(', ');
  $('#meuCanal').innerHTML='<option value="">escolha...</option>'+[1,2,3,4,5,6,7,8,9,10,11].map(c=>'<option value="'+c+'">'+c+'</option>').join('');
  S.seg=embaralha(SEG.map((x,i)=>i),S.m,'a8s');

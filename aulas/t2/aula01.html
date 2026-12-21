@@ -87,7 +87,7 @@ const SUB=["Área de trabalho","Cabeamento horizontal","Backbone (vertical)","Sa
 let feito=false;
 AULA.gerar=S=>{ const h=S.seed; S.e=embaralha(ELS,S.m,"b1").slice(0,4);
  $('#els').innerHTML=S.e.map((p,i)=>'<p><b>'+(i+1)+'.</b> '+p[0]+'<br><label>Subsistema: <select class="sb"><option value="">escolha...</option>'+SUB.map((c,k)=>'<option value="'+k+'">'+c+'</option>').join('')+'</select></label></p>').join('');
- S.r=[]; for(let i=0;i<3;i++){ const longo=((h>>(i+2))&1); S.r.push(longo?(91+((h>>(i*5+4))%20)):(30+((h>>(i*5+6))%58))); }
+ S.r=[]; for(let i=0;i<3;i++){ const longo=((h>>>(i+2))&1); S.r.push(longo?(91+((h>>>(i*5+4))%20)):(30+((h>>>(i*5+6))%58))); }
  if(S.r.every(x=>x<=90)) S.r[0]=95+(h%10);
  $('#runs').innerHTML=S.r.map((m,i)=>'<p><label><input type="checkbox" class="rn"> Trecho '+(i+1)+': <b>'+m+' m</b></label></p>').join('');
  $('#fbConf').textContent=''; feito=false;};

@@ -85,11 +85,11 @@ const MSG=["Discover: o aparelho grita 'tem DHCP aí?'","Offer: o servidor ofere
 const NOMES=["Notebook","Celular","TV","Videogame","Impressora","Tablet","Câmera"];
 const OPC=["Recebeu do DHCP","Configurado à mão (IP fixo)","DHCP falhou (169.254)"];
 let feito=false;
-AULA.gerar=S=>{ const h=S.seed; S.R=10+(h%200); const rot='192.168.'+S.R+'.1'; $('#rIp').textContent=rot; S.ini=100+((h>>9)%30); S.fim=S.ini+80; $('#esc').textContent='192.168.'+S.R+'.'+S.ini+' a 192.168.'+S.R+'.'+S.fim;
+AULA.gerar=S=>{ const h=S.seed; S.R=10+(h%200); const rot='192.168.'+S.R+'.1'; $('#rIp').textContent=rot; S.ini=100+((h>>>9)%30); S.fim=S.ini+80; $('#esc').textContent='192.168.'+S.R+'.'+S.ini+' a 192.168.'+S.R+'.'+S.fim;
  const ord=embaralha([0,1,2,3],S.m,'a7');
  $('#dora').innerHTML=MSG.map((_,i)=>'<p><label>'+(i+1)+'ª mensagem: <select class="od"><option value="">escolha...</option>'+ord.map(k=>'<option value="'+k+'">'+MSG[k]+'</option>').join('')+'</select></label></p>').join('');
  const nm=embaralha(NOMES,S.m,'n7').slice(0,3); const tipos=embaralha([0,1,2],S.m,'t7'); S.d=[];
- nm.forEach((n,i)=>{ const t=tipos[i]; let ip; if(t===0) ip='192.168.'+S.R+'.'+(S.ini+5+((h>>(12+i))%60)); else if(t===1) ip='192.168.'+S.R+'.'+(10+((h>>(14+i))%60)); else ip='169.254.'+(1+((h>>(11+i))%250))+'.'+(2+((h>>(13+i))%250)); S.d.push({n,ip,t}); });
+ nm.forEach((n,i)=>{ const t=tipos[i]; let ip; if(t===0) ip='192.168.'+S.R+'.'+(S.ini+5+((h>>>(12+i))%60)); else if(t===1) ip='192.168.'+S.R+'.'+(10+((h>>>(14+i))%60)); else ip='169.254.'+(1+((h>>>(11+i))%250))+'.'+(2+((h>>>(13+i))%250)); S.d.push({n,ip,t}); });
  $('#devs').innerHTML=S.d.map((d,i)=>'<p><b>'+d.n+'</b>: IP <code>'+d.ip+'</code><br><label>Como recebeu? <select class="dv"><option value="">escolha...</option>'+OPC.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select></label></p>').join('');
  $('#fbConf').textContent=''; feito=false;};
 $('#btnConf').onclick=()=>{ if(!S)return; const o=[...document.querySelectorAll('.od')].map(s=>s.value), v=[...document.querySelectorAll('.dv')].map(s=>s.value);
