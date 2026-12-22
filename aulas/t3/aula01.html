@@ -31,13 +31,63 @@
       </div>
     </div>
   </header>
-<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">Aula 1: Portas, TCP x UDP</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p></div></section><div class="main-content"><div class="aula-corpo">
-<p class="constr"><b>Em construção.</b> Esta página já tem o lugar de cada parte e será escrita no modelo da <a href="../t1/aula01.html">aula 1</a>.</p>
-<div class="faixa f1"><span class="n">1</span>Pergunta</div><p><i>Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</i></p>
-<div class="faixa f2"><span class="n">2</span>Ver</div><h3>Portas, TCP x UDP</h3><p>Teoria curta, vídeo e animação interativa entram aqui.</p>
-<div class="faixa f3"><span class="n">3</span>Fazer</div><p><b>Prática da aula:</b> netstat / ss</p><p>Link da ficha da prática e campo de matrícula (dados individuais) entram aqui.</p>
-<div class="faixa f4"><span class="n">4</span>Explicar</div><p>Exercícios com resposta imediata e código de conclusão entram aqui.</p>
-<nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t2/aula09.html">← Aula anterior: Entrega do cenário 2 (nota prática)</a><a href="../../aulas/t3/aula02.html">Próxima aula: Ligar ao provedor: demarcação, fibra e ONT, PPPoE, IP público, CGNAT →</a></nav></div></div></main>
+<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><div class="aula-hero"><div><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">Portas, TCP x UDP</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p><p><span class="selo">Aula 1</span><span class="selo">Missão: descobrir quem atende em cada porta</span></p><nav class="partes" aria-label="Partes da aula"><a href="#pergunta">1 Pergunta</a><a href="#ver">2 Ver</a><a href="#fazer">3 Fazer</a><a href="#explicar">4 Explicar</a></nav></div><img src="../../img/portas.svg" alt="Um servidor com um IP e várias portas numeradas, cada porta ligada a um programa: web na 80, SSH na 22 e DNS na 53."></div></div></section><div class="main-content"><div class="aula-corpo"><p id="aviso" class="chamada" role="alert" tabindex="-1" hidden></p><div class="cartao comeco"><h3>🎯 Antes de começar</h3><p><b>Tempo:</b> cerca de 50 minutos. <b>Precisa de:</b> o computador do laboratório. Na prática, o terminal com netstat ou ss.</p><p><b>Ao final desta aula você vai conseguir:</b></p><ul><li>explicar a diferença entre endereço IP e porta;</li><li>reconhecer as portas dos serviços mais comuns (80, 443, 22, 53, 25...);</li><li>dizer quando usar TCP e quando usar UDP;</li><li>ler uma lista de portas abertas (netstat/ss).</li></ul><p class="dica">💡 Esta página explica tudo desde o zero. Vá na ordem e responda os testes rápidos: eles dão a resposta na hora.</p></div>
+<section id="pergunta"><div class="faixa f1"><span class="n">1</span>Pergunta</div><h2>A empresa tem um único computador servidor. Como ele atende web, e-mail e SSH ao mesmo tempo?</h2><p>No 3º trimestre a nossa missão é colocar uma <b>pequena empresa no ar</b>, ligada ao provedor. A empresa vai ter um servidor que oferece várias coisas: o site, o e-mail, o acesso remoto para a TI...</p><p>Mas o servidor tem <b>um único endereço IP</b>. Quando chega uma mensagem, como ele sabe para qual programa entregar? E por que o site usa um tipo de conexão e a chamada de vídeo usa outro? Hoje você descobre as <b>portas</b> e os dois protocolos de transporte: <b>TCP</b> e <b>UDP</b>.</p><p class="missao"><b>🎮 Sua missão nesta aula:</b> ligar serviços às suas portas, escolher TCP ou UDP para cada uso e ler uma lista de portas abertas.</p></section>
+<section id="ver"><div class="faixa f2"><span class="n">2</span>Ver</div><h2>1.1 IP diz o computador, porta diz o programa</h2>
+<p>O endereço IP leva a mensagem até o <b>computador</b>. A <b>porta</b> leva até o <b>programa certo</b> dentro dele. É um número de 0 a 65535.</p>
+<div class="analogia"><b>🧩 Analogia:</b> o IP é o endereço de um prédio; a porta é o número do apartamento. A carta chega ao prédio (IP) e o porteiro entrega no apartamento certo (porta).</div>
+<img src="../../img/portas.svg" alt="Um servidor com IP e três portas: 80 para web, 22 para SSH e 53 para DNS." style="max-width:100%;border-radius:16px">
+<p>A combinação <b>IP + porta</b>, como <code>200.5.5.5:80</code>, chama-se <b>socket</b>: é o ponto exato onde uma conversa acontece.</p>
+<h2>1.2 As portas mais comuns</h2>
+<table class="tab"><thead><tr><th>Porta</th><th>Serviço</th><th>Para que serve</th><th>Protocolo</th></tr></thead><tbody>
+<tr><td>80</td><td>HTTP</td><td>Sites (sem criptografia)</td><td>TCP</td></tr>
+<tr><td>443</td><td>HTTPS</td><td>Sites com criptografia</td><td>TCP</td></tr>
+<tr><td>22</td><td>SSH</td><td>Acesso remoto seguro</td><td>TCP</td></tr>
+<tr><td>21</td><td>FTP</td><td>Transferência de arquivos</td><td>TCP</td></tr>
+<tr><td>25</td><td>SMTP</td><td>Envio de e-mail</td><td>TCP</td></tr>
+<tr><td>53</td><td>DNS</td><td>Traduzir nomes em endereços</td><td>UDP (e TCP)</td></tr>
+<tr><td>67</td><td>DHCP</td><td>Entregar IPs (porta do servidor)</td><td>UDP</td></tr>
+<tr><td>3389</td><td>RDP</td><td>Área de trabalho remota</td><td>TCP</td></tr></tbody></table>
+<p>As portas de <b>0 a 1023</b> são as "conhecidas": reservadas aos serviços padrão. As de <b>49152 a 65535</b> são <b>temporárias</b>: o seu computador escolhe uma delas sozinho quando abre uma conversa (lembra da tabela NAT?).</p>
+<div class="quiz" data-ok="c" data-msg-ok="Certo! O HTTPS usa a 443." data-msg-no="Site com cadeado (HTTPS) usa a porta 443. A 80 é o HTTP sem criptografia."><p><b>🧪 Teste rápido:</b> em qual porta um site com cadeado (HTTPS) atende?</p><button type="button" data-o="a">80</button><button type="button" data-o="b">22</button><button type="button" data-o="c">443</button><p class="fb" aria-live="polite"></p></div>
+<h2>1.3 TCP e UDP: dois jeitos de entregar</h2>
+<p>Os dois levam dados de um programa a outro. A diferença é o cuidado:</p>
+<table class="tab"><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody>
+<tr><td>Conversa</td><td>Combina antes de começar (conexão)</td><td>Manda direto</td></tr>
+<tr><td>Garantia</td><td>Confirma o que chegou e reenvia o que se perdeu</td><td>Não confirma nada</td></tr>
+<tr><td>Ordem</td><td>Entrega na ordem certa</td><td>Pode chegar fora de ordem</td></tr>
+<tr><td>Velocidade</td><td>Mais cuidadoso, um pouco mais lento</td><td>Leve e rápido</td></tr>
+<tr><td>Bom para</td><td>Site, e-mail, arquivo, SSH</td><td>Voz, vídeo ao vivo, jogo, DNS</td></tr></tbody></table>
+<div class="analogia"><b>🧩 Analogia:</b> TCP é a <b>carta registrada</b> com aviso de recebimento: chega certinho, mas demora mais. UDP é <b>gritar uma informação pela janela</b>: rápido, mas se o vizinho não ouviu, ninguém repete.</div>
+<p>Por que voz e jogo usam UDP? Numa chamada ao vivo, se um pedacinho de áudio se perde, <b>não adianta reenviar</b>: a conversa já seguiu em frente. Melhor perder um pedaço do que atrasar tudo.</p>
+<h2>1.4 Animação: o aperto de mão do TCP</h2>
+<p>Antes de trocar dados, o TCP faz um <b>aperto de mão em três passos</b> (three-way handshake). O UDP não faz nada disso.</p>
+<div class="cartao"><button type="button" id="btnTcp" class="alt">▶ Próximo passo</button> <button type="button" id="btnTcpZ" class="alt">↺ Recomeçar</button> <label style="margin-left:1rem"><input type="radio" name="proto" value="tcp" checked> TCP</label> <label><input type="radio" name="proto" value="udp"> UDP</label><pre class="term" id="tcpSaida" aria-live="polite">Escolha o protocolo e clique em Próximo passo.</pre></div>
+<div class="quiz" data-ok="a" data-msg-ok="Certo! O TCP confirma tudo, o UDP não." data-msg-no="Quem confirma o recebimento e reenvia o que se perde é o TCP."><p><b>🧪 Teste rápido:</b> qual protocolo reenvia os dados que se perderam?</p><button type="button" data-o="a">TCP</button><button type="button" data-o="b">UDP</button><button type="button" data-o="c">Os dois</button><p class="fb" aria-live="polite"></p></div>
+<h2>1.5 Vendo as portas abertas no computador</h2>
+<p>Um programa que espera conexões fica <b>escutando</b> (<i>listening</i>) numa porta. Dá para ver a lista com <code>netstat</code> (Windows) ou <code>ss</code> (Linux):</p>
+<pre class="term">$ ss -tulnp
+Netid State  Local Address:Port   Process
+tcp   LISTEN 0.0.0.0:22           sshd
+tcp   LISTEN 0.0.0.0:80           nginx
+udp   UNCONN 0.0.0.0:53           named</pre>
+<ul><li><b>-t</b> TCP, <b>-u</b> UDP, <b>-l</b> só quem escuta, <b>-n</b> números em vez de nomes, <b>-p</b> o programa.</li><li><code>0.0.0.0</code> quer dizer "em qualquer interface do computador".</li></ul>
+<div class="fato">⚠️ <b>Porta aberta é porta exposta.</b> Cada serviço escutando é uma porta que alguém pode tentar usar. Servidor bom só escuta o que precisa. Você vai voltar a isso na aula de segurança.</div>
+<div data-avancado><h2>1.6 Para ir além: o cabeçalho</h2><p>No TCP e no UDP, o início da mensagem carrega a <b>porta de origem</b> e a <b>porta de destino</b>. O TCP acrescenta números de sequência e confirmação, e é por isso que consegue reordenar e reenviar. O cabeçalho do UDP é bem menor, por isso é leve.</p></div>
+<h2>Glossário rápido</h2><ul><li><b>Porta:</b> número (0 a 65535) que identifica o programa que recebe a mensagem.</li><li><b>Socket:</b> a combinação de IP e porta, como 200.5.5.5:80.</li><li><b>TCP:</b> protocolo cuidadoso: confirma, reenvia e entrega em ordem.</li><li><b>UDP:</b> protocolo leve: manda sem confirmar.</li><li><b>Handshake:</b> o aperto de mão em três passos do TCP.</li><li><b>Escutar (listen):</b> ficar esperando conexões numa porta.</li><li><b>netstat/ss:</b> comandos que listam as portas abertas e as conexões.</li></ul>
+<h2>Resumo (a cola da aula)</h2><ol class="resumo"><li>IP leva ao computador; a porta leva ao programa.</li><li>Portas comuns: 80 HTTP, 443 HTTPS, 22 SSH, 21 FTP, 25 SMTP, 53 DNS.</li><li>TCP: confirma, reenvia, ordena. UDP: leve, sem garantia.</li><li>Voz, vídeo ao vivo, jogos e DNS usam UDP; site, e-mail e arquivos usam TCP.</li><li>O TCP começa com o handshake de três passos.</li><li>Porta aberta é porta exposta: abra só o necessário.</li></ol></section>
+<section id="fazer"><div class="faixa f3"><span class="n">3</span>Fazer</div><h2>Sua missão: portas e protocolos</h2><p>Siga os passos <b>na ordem</b>. Marque cada um quando terminar.</p>
+<ol class="passos"><li><label><input type="checkbox" class="chk"> <b>Passo 1:</b> digite sua matrícula e receba a sua atividade.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 2:</b> ligue cada serviço à sua porta.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 3:</b> escolha TCP ou UDP para cada uso.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 4:</b> leia a lista de portas abertas e responda.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 5:</b> clique em Conferir, responda o teste final e copie o código para o Moodle.</label></li></ol>
+<div class="cartao"><label for="mat"><b>Passo 1.</b> Digite sua matrícula (só números):</label><br><input id="mat" inputmode="numeric" autocomplete="off"> <button type="button" id="btnMat" class="alt">Gerar minha atividade</button></div>
+<div id="atividade" hidden><p>Esta atividade foi gerada <b>só para você</b>. O colega do lado recebe uma diferente.</p><div class="cartao"><h3>1. Serviço e porta</h3><div id="sv"></div><h3>2. TCP ou UDP?</h3><div id="ap"></div><h3>3. Lista de portas abertas do servidor</h3><pre class="term" id="ss"></pre><label id="qss"></label></div><p><button type="button" id="btnConf" class="alt">Conferir</button> <span id="fbConf" role="status" aria-live="polite"></span></p>
+<details class="papel"><summary>🆘 Travou? Veja uma ajuda</summary><p>Portas: HTTP 80, HTTPS 443, SSH 22, FTP 21, SMTP 25, DNS 53, DHCP 67, RDP 3389. Pense: se perder um pedaço atrapalha o resultado (arquivo, página, e-mail), use TCP. Se atrasar atrapalha mais do que perder um pedaço (voz, vídeo ao vivo, jogo, consulta DNS curta), use UDP. Na lista, a coluna do meio tem a porta e a última tem o programa.</p></details>
+<p class="cartao"><b>📋 Prática do laboratório:</b> Na prática do laboratório: abrir um terminal, rodar netstat (Windows) ou ss (Linux) e anotar quais programas escutam em quais portas. A ficha será entregue pela professora.</p></div></section>
+<section id="explicar" hidden><div class="faixa f4"><span class="n">4</span>Explicar</div><h2>Teste final</h2><p>Responda e veja o resultado na hora. Cada pergunta vale 1 ponto.</p>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="IP é o computador; a porta é o programa."><p><b>1.</b> A porta identifica...</p><button type="button" data-o="a">o programa que recebe</button><button type="button" data-o="b">o computador</button><button type="button" data-o="c">o cabo</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Sites usam TCP."><p><b>2.</b> Que protocolo usa um site?</p><button type="button" data-o="a">TCP (porta 80 ou 443)</button><button type="button" data-o="b">UDP (porta 53)</button><button type="button" data-o="c">Nenhum</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Atrasar é pior do que perder um pedacinho."><p><b>3.</b> Uma chamada de vídeo ao vivo prefere...</p><button type="button" data-o="a">UDP</button><button type="button" data-o="b">TCP</button><button type="button" data-o="c">FTP</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo! SYN, SYN-ACK, ACK." data-msg-no="São três passos."><p><b>4.</b> O handshake do TCP tem...</p><button type="button" data-o="a">3 passos</button><button type="button" data-o="b">1 passo</button><button type="button" data-o="c">7 passos</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="SSH é a 22."><p><b>5.</b> SSH usa a porta...</p><button type="button" data-o="a">22</button><button type="button" data-o="b">25</button><button type="button" data-o="c">443</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Menos portas abertas, menos riscos."><p><b>6.</b> Por que não deixar serviços inúteis escutando?</p><button type="button" data-o="a">Cada porta aberta é uma porta exposta</button><button type="button" data-o="b">Gasta tinta</button><button type="button" data-o="c">O Wi-Fi fica lento</button><p class="fb" aria-live="polite"></p></div>
+<button type="button" id="btnFim" class="alt">Ver meu resultado</button>
+<div id="final" hidden><p id="resumo" class="res"></p><p>Seu código de conclusão (copie e cole no Moodle):</p><div class="codigo" id="codigo" tabindex="0"></div>
+<p><button type="button" id="btnCopiar" class="alt">Copiar código</button> <span id="fbCopiar" role="status" aria-live="polite"></span></p><p class="dica">A matrícula que vale é a que você digitou na parte "Fazer" (<b id="matUsada"></b>).</p>
+<p class="dica">Cole o código no Moodle. Ele mostra quem você é (pela matrícula) e quantos pontos fez. As suas escolhas na atividade entram na conta dos pontos.</p></div></section><nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t2/aula09.html">← Aula anterior: Entrega do cenário 2 (nota prática)</a><a href="../../aulas/t3/aula02.html">Próxima aula: Ligar ao provedor: demarcação, fibra e ONT, PPPoE, IP público, CGNAT →</a></nav></div></div></main>
   <footer class="site-footer" role="contentinfo">
     <div class="footer-container">
       <p class="footer-brand">Redes de Computadores · Profª Angelita Rettore de Araujo</p>
@@ -45,5 +95,31 @@
       <p class="footer-year">© 2027 · Técnico em Informática</p>
     </div>
   </footer>
-</body>
+<script src="../../js/validacao.js"></script><script src="../../js/aula.js"></script><script>
+const AULA={cod:"C1",total:3};
+
+let feito=false;
+const SV=[['Site comum (HTTP)',80],['Site com cadeado (HTTPS)',443],['Acesso remoto seguro (SSH)',22],['Tradução de nomes (DNS)',53],['Envio de e-mail (SMTP)',25],['Transferência de arquivos (FTP)',21],['Área de trabalho remota (RDP)',3389],['Entrega de IPs (servidor DHCP)',67]];
+const PO=[21,22,25,53,67,80,443,3389];
+const AP=[['Abrir um site',1],['Enviar um e-mail',1],['Chamada de vídeo ao vivo',0],['Consulta DNS rápida',0],['Baixar um arquivo por FTP',1],['Jogo online em tempo real',0],['Acesso remoto por SSH',1],['Transmissão ao vivo',0]];
+const PG=[['sshd',22,'tcp'],['nginx',80,'tcp'],['named',53,'udp'],['postfix',25,'tcp'],['mysqld',3306,'tcp'],['vsftpd',21,'tcp']];
+AULA.gerar=S=>{ const h=S.seed;
+ S.sv=embaralha(SV,S.m,'c1s').slice(0,4); $('#sv').innerHTML=S.sv.map((s,i)=>'<p>'+s[0]+': porta <select class="sp" data-i="'+i+'"><option value="">escolha...</option>'+PO.map(p=>'<option value="'+p+'">'+p+'</option>').join('')+'</select></p>').join('');
+ S.ap=embaralha(AP,S.m,'c1a').slice(0,4); if(S.ap.every(a=>a[1])||S.ap.every(a=>!a[1])) S.ap[3]=AP.find(a=>a[1]!==S.ap[0][1]);
+ $('#ap').innerHTML=S.ap.map((a,i)=>'<p>'+a[0]+': <select class="tu" data-i="'+i+'"><option value="">escolha...</option><option value="1">TCP</option><option value="0">UDP</option></select></p>').join('');
+ S.pg=embaralha(PG,S.m,'c1p').slice(0,4); $('#ss').textContent='Netid State   Local Address:Port   Processo\n'+S.pg.map(p=>(p[2]+'   '+(p[2]==='udp'?'UNCONN':'LISTEN')+'  0.0.0.0:'+p[1]).padEnd(36)+p[0]).join('\n');
+ S.qp=S.pg[h%4]; $('#qss').innerHTML='Qual programa escuta na porta <b>'+S.qp[1]+'</b>? <select id="rq"><option value="">escolha...</option>'+embaralha(S.pg.map(p=>p[0]),S.m,'c1q').map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select>';
+ $('#fbConf').textContent=''; feito=false; };
+$('#btnConf').onclick=()=>{ if(!S)return; const a=[...document.querySelectorAll('.sp')],b=[...document.querySelectorAll('.tu')]; if(a.some(x=>!x.value)||b.some(x=>!x.value)||!$('#rq').value){$('#fbConf').textContent='Responda tudo antes de conferir.';return;}
+ const ok1=a.every(x=>+x.value===S.sv[+x.dataset.i][1]); const ok2=b.every(x=>+x.value===S.ap[+x.dataset.i][1]); const ok3=$('#rq').value===S.qp[0]; S.ac=(ok1?1:0)+(ok2?1:0)+(ok3?1:0); feito=true;
+ $('#fbConf').textContent=(ok1?'✔ Portas certas. ':'✖ Alguma porta está errada. ')+(ok2?'✔ TCP/UDP certos. ':'✖ Revise TCP x UDP: o que não pode perder é TCP. ')+(ok3?'✔ Programa certo.':'✖ Procure a porta na lista e veja o programa ao lado.'); };
+AULA.pronto=S=>feito?null:"Responda tudo e clique em Conferir, na parte Fazer.";
+AULA.pontos=S=>S.ac;
+const TS={tcp:["1. SYN: o cliente diz \"quero conversar\" (número de sequência inicial).","2. SYN-ACK: o servidor diz \"ok, também quero\" e confirma o pedido.","3. ACK: o cliente confirma. A conexão está aberta.","4. Os dados trocam de mãos. A cada bloco recebido, vem um ACK.","5. Se um bloco se perde, o ACK não vem e o remetente reenvia.","6. FIN: cada lado avisa que terminou e a conexão fecha."],udp:["1. O cliente já manda os dados direto. Não há aperto de mão.","2. O servidor recebe. Não envia confirmação.","3. Se um pacote se perder, ninguém reenvia.","4. É leve e rápido, ideal para voz, vídeo e jogos."]};
+let ix=0; const tp=()=>document.querySelector('input[name=proto]:checked').value;
+$('#btnTcp').onclick=()=>{ const l=TS[tp()]; if(ix>=l.length)ix=0; $('#tcpSaida').textContent=l.slice(0,ix+1).join('\n'); ix++; $('#btnTcp').textContent=ix>=l.length?'↺ Ver de novo':'▶ Próximo passo'; };
+$('#btnTcpZ').onclick=()=>{ix=0;$('#tcpSaida').textContent='Escolha o protocolo e clique em Próximo passo.';$('#btnTcp').textContent='▶ Próximo passo';};
+document.querySelectorAll('input[name=proto]').forEach(r=>r.onchange=()=>$('#btnTcpZ').onclick());
+
+</script></body>
 </html>

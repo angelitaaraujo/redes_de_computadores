@@ -66,7 +66,15 @@
     { id: 'rack', nomes: ['rack'], oque: 'Armário de metal onde ficam switches, roteadores e painéis de cabos.', serve: 'Para guardar e organizar os equipamentos da rede num só lugar.' },
     { id: 'patch-panel', nomes: ['patch panel'], oque: 'Painel com várias tomadas onde chegam os cabos das salas.', serve: 'Para organizar os cabos e ligar cada ponto ao switch com cabos curtos.' },
     { id: 'packet-tracer', nomes: ['Packet Tracer'], oque: 'Programa gratuito da Cisco que simula redes no computador.', serve: 'Para montar e testar redes sem precisar de equipamentos de verdade.' },
-    { id: 'wireshark', nomes: ['Wireshark'], oque: 'Programa que captura e mostra o que passa pela rede.', serve: 'Para ver, mensagem por mensagem, o que está acontecendo.' }
+    { id: 'wireshark', nomes: ['Wireshark'], oque: 'Programa que captura e mostra o que passa pela rede.', serve: 'Para ver, mensagem por mensagem, o que está acontecendo.' },
+    { id: 'subrede', nomes: ['sub-rede','sub-redes'], oque: 'Uma parte menor de um bloco de endereços, usada por um setor.', serve: 'Para organizar, proteger e separar o tráfego dos setores.' },
+    { id: 'prefixo', nomes: ['prefixo','prefixos'], oque: 'O número depois da barra (/26): quantos bits identificam a rede.', serve: 'Para saber o tamanho do bloco de endereços.' },
+    { id: 'broadcast', nomes: ['broadcast'], oque: 'O último endereço de um bloco, usado para falar com todos da sub-rede.', serve: 'Para avisar todos de uma vez. Não pode ser IP de computador.' },
+    { id: 'socket', nomes: ['socket'], oque: 'A combinação de IP e porta, como 200.5.5.5:80.', serve: 'Para identificar o ponto exato de uma conversa.' },
+    { id: 'handshake', nomes: ['handshake'], oque: 'O aperto de mão em três passos com que o TCP abre uma conexão.', serve: 'Para os dois lados combinarem antes de trocar dados.' },
+    { id: 'pppoe', nomes: ['PPPoE'], oque: 'Um login (usuário e senha) que o roteador faz no provedor.', serve: 'Para o provedor saber quem é o cliente e entregar o IP.' },
+    { id: 'cgnat', nomes: ['CGNAT'], oque: 'NAT feito pelo provedor: vários clientes dividem um mesmo IP público.', serve: 'Para economizar IPs, mas atrapalha quem quer hospedar servidor.' },
+    { id: 'demarcacao', nomes: ['ponto de demarcação','demarcação'], oque: 'O lugar onde termina a rede do provedor e começa a do cliente.', serve: 'Para saber de quem é a responsabilidade de cada trecho.' }
   ];
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
   var mapa = {}, todos = [];
