@@ -74,7 +74,21 @@
     { id: 'handshake', nomes: ['handshake'], oque: 'O aperto de mão em três passos com que o TCP abre uma conexão.', serve: 'Para os dois lados combinarem antes de trocar dados.' },
     { id: 'pppoe', nomes: ['PPPoE'], oque: 'Um login (usuário e senha) que o roteador faz no provedor.', serve: 'Para o provedor saber quem é o cliente e entregar o IP.' },
     { id: 'cgnat', nomes: ['CGNAT'], oque: 'NAT feito pelo provedor: vários clientes dividem um mesmo IP público.', serve: 'Para economizar IPs, mas atrapalha quem quer hospedar servidor.' },
-    { id: 'demarcacao', nomes: ['ponto de demarcação','demarcação'], oque: 'O lugar onde termina a rede do provedor e começa a do cliente.', serve: 'Para saber de quem é a responsabilidade de cada trecho.' }
+    { id: 'demarcacao', nomes: ['ponto de demarcação','demarcação'], oque: 'O lugar onde termina a rede do provedor e começa a do cliente.', serve: 'Para saber de quem é a responsabilidade de cada trecho.' },
+    { id: 'ipv6', nomes: ['IPv6'], oque: 'A versão nova do endereço IP, com 128 bits, escrita em hexadecimal.', serve: 'Para haver endereços de sobra para todos os aparelhos do mundo.' },
+    { id: 'hexteto', nomes: ['hexteto', 'hextetos'], oque: 'Cada grupo de quatro dígitos hexadecimais de um endereço IPv6.', serve: 'Para dividir o endereço IPv6 em 8 pedaços fáceis de ler.' },
+    { id: 'slaac', nomes: ['SLAAC'], oque: 'Jeito de o aparelho montar sozinho o próprio endereço IPv6, a partir do prefixo anunciado pelo roteador.', serve: 'Para configurar IPv6 sem servidor DHCP.' },
+    { id: 'linklocal', nomes: ['link-local'], oque: 'Endereço IPv6 que começa com fe80 e só vale dentro da rede local.', serve: 'Para os aparelhos vizinhos conversarem, mesmo sem configuração.' },
+    { id: 'dns-registro', nomes: ['registro MX', 'registros MX'], oque: 'Registro do DNS que diz qual servidor recebe o e-mail do domínio.', serve: 'Para o e-mail achar o caminho até a empresa.' },
+    { id: 'smtp', nomes: ['SMTP'], oque: 'Protocolo que envia e-mail de um servidor para outro.', serve: 'Para entregar a mensagem ao servidor do destinatário.' },
+    { id: 'imap', nomes: ['IMAP', 'POP3'], oque: 'Protocolos para ler o e-mail guardado no servidor.', serve: 'Para abrir sua caixa de entrada no computador.' },
+    { id: 'ftp', nomes: ['FTP'], oque: 'Protocolo antigo de transferência de arquivos, sem criptografia.', serve: 'Para enviar e baixar arquivos de um servidor.' },
+    { id: 'ssh', nomes: ['SSH'], oque: 'Protocolo de acesso remoto seguro ao terminal de outro computador.', serve: 'Para administrar servidores à distância.' },
+    { id: 'redirecionamento', nomes: ['redirecionamento de porta'], oque: 'Regra do roteador que manda o que chega numa porta de fora para um servidor de dentro.', serve: 'Para publicar um serviço da empresa na internet.' },
+    { id: 'vlan', nomes: ['VLAN', 'VLANs'], oque: 'Divisão lógica da rede em partes separadas dentro do mesmo equipamento.', serve: 'Para separar funcionários, visitantes e câmeras.' },
+    { id: 'radius', nomes: ['RADIUS', '802.1X'], oque: 'Sistema que confere usuário e senha de cada pessoa antes de liberar o Wi-Fi.', serve: 'Para saber quem entrou na rede, sem senha única compartilhada.' },
+    { id: 'ap', nomes: ['ponto de acesso'], oque: 'O aparelho que emite o sinal Wi-Fi, ligado à rede por cabo.', serve: 'Para cobrir o escritório com Wi-Fi.' },
+    { id: 'roaming', nomes: ['roaming'], oque: 'Quando o aparelho passa de um ponto de acesso para outro sem cair.', serve: 'Para andar pelo prédio sem perder a conexão.' }
   ];
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
   var mapa = {}, todos = [];

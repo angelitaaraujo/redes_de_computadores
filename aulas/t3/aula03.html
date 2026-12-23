@@ -31,13 +31,73 @@
       </div>
     </div>
   </header>
-<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">Aula 3: IPv6 básico e IPv6 entregue pelo provedor; servidor DHCP</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p></div></section><div class="main-content"><div class="aula-corpo">
-<p class="constr"><b>Em construção.</b> Esta página já tem o lugar de cada parte e será escrita no modelo da <a href="../t1/aula01.html">aula 1</a>.</p>
-<div class="faixa f1"><span class="n">1</span>Pergunta</div><p><i>Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</i></p>
-<div class="faixa f2"><span class="n">2</span>Ver</div><h3>IPv6 básico e IPv6 entregue pelo provedor; servidor DHCP</h3><p>Teoria curta, vídeo e animação interativa entram aqui.</p>
-<div class="faixa f3"><span class="n">3</span>Fazer</div><p><b>Prática da aula:</b> Ler e configurar IPv6; Packet Tracer com servidor DHCP</p><p>Link da ficha da prática e campo de matrícula (dados individuais) entram aqui.</p>
-<div class="faixa f4"><span class="n">4</span>Explicar</div><p>Exercícios com resposta imediata e código de conclusão entram aqui.</p>
-<nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula02.html">← Aula anterior: Ligar ao provedor: demarcação, fibra e ONT, PPPoE, IP público, CGNAT</a><a href="../../aulas/t3/aula04.html">Próxima aula: DNS, web (HTTP) e e-mail →</a></nav></div></div></main>
+<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><div class="aula-hero"><div><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">IPv6 básico e IPv6 entregue pelo provedor; servidor DHCP</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p><p><span class="selo">Aula 3</span><span class="selo">Missão: ler, escrever e distribuir endereços IPv6</span></p><nav class="partes" aria-label="Partes da aula"><a href="#pergunta">1 Pergunta</a><a href="#ver">2 Ver</a><a href="#fazer">3 Fazer</a><a href="#explicar">4 Explicar</a></nav></div><img src="../../img/ipv6.svg" alt="Um endereço IPv6 dividido em oito grupos de quatro dígitos, com a parte da rede em destaque e a parte do aparelho ao final."></div></div></section><div class="main-content"><div class="aula-corpo"><p id="aviso" class="chamada" role="alert" tabindex="-1" hidden></p><div class="cartao comeco"><h3>🎯 Antes de começar</h3><p><b>Tempo:</b> cerca de 50 minutos. <b>Precisa de:</b> o computador do laboratório. A prática usa o Packet Tracer (servidor DHCP e IPv6), conforme a ficha da professora.</p><p><b>Ao final desta aula você vai conseguir:</b></p><ul><li>explicar por que existe o IPv6 e quantos bits ele tem;</li><li>compactar e expandir um endereço IPv6 com as três regras;</li><li>reconhecer os tipos: global, link-local, ULA e multicast;</li><li>dizer como o aparelho recebe endereço (SLAAC ou DHCPv6) e como o provedor entrega o prefixo à empresa.</li></ul><p class="dica">💡 Esta página explica tudo desde o zero. Vá na ordem e responda os testes rápidos: eles dão a resposta na hora.</p></div>
+<section id="pergunta"><div class="faixa f1"><span class="n">1</span>Pergunta</div><h2>O provedor entregou à empresa um endereço que parece um código secreto: 2001:db8:a1b2:c00::42. Dá para ler isso?</h2><p>Até agora usamos o <b>IPv4</b>, com endereços como 192.168.1.10. Só que o mundo <b>ficou sem endereços IPv4 novos</b>. Por isso os provedores usam CGNAT (você viu na aula 2) e, aos poucos, entregam o <b>IPv6</b>.</p><p>O IPv6 tem endereços tão longos que parecem difíceis. Não são: têm um padrão simples e <b>três regras de abreviação</b>. Hoje você aprende a ler, escrever e distribuir endereços IPv6 na empresa.</p><p class="missao"><b>🎮 Sua missão nesta aula:</b> compactar e expandir endereços IPv6, classificar os tipos e montar a sub-rede de um setor a partir do prefixo que o provedor entregou.</p></section>
+<section id="ver"><div class="faixa f2"><span class="n">2</span>Ver</div><h2>3.1 Por que existe o IPv6</h2>
+<p>O IPv4 tem endereços de <b>32 bits</b>: cerca de 4,3 bilhões. Parece muito, mas há mais aparelhos do que isso. O IPv6 usa <b>128 bits</b>: um número gigantesco, o suficiente para cada grão de areia do planeta ter muitos endereços.</p>
+<table class="tab"><thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
+<tr><td>Tamanho</td><td>32 bits</td><td>128 bits</td></tr>
+<tr><td>Escrita</td><td>4 números em decimal: <code>192.168.1.10</code></td><td>8 grupos em hexadecimal: <code>2001:db8:a1b2:c00::42</code></td></tr>
+<tr><td>Separador</td><td>ponto</td><td>dois-pontos</td></tr>
+<tr><td>Broadcast</td><td>existe</td><td><b>não existe</b> (usa multicast)</td></tr>
+<tr><td>NAT</td><td>muito usado</td><td>quase desnecessário</td></tr></tbody></table>
+<h2>3.2 Hexadecimal em um minuto</h2>
+<p>No IPv6 cada dígito vai de <b>0 a f</b> (16 símbolos). As letras valem: <b>a=10, b=11, c=12, d=13, e=14, f=15</b>. Cada dígito hexadecimal representa <b>4 bits</b>. Por isso um grupo de 4 dígitos tem 16 bits, e 8 grupos têm 8 × 16 = <b>128 bits</b>.</p>
+<div class="fato">💡 Você não precisa fazer contas em hexadecimal. Para esta aula basta <b>reconhecer</b> os dígitos e aplicar as regras de escrita. Maiúscula ou minúscula tanto faz; use sempre minúscula para não se confundir.</div>
+<img src="../../img/ipv6.svg" alt="Um endereço IPv6 dividido em oito grupos de quatro dígitos, os quatro primeiros em verde (rede) e os quatro últimos em laranja (aparelho)." style="max-width:100%;border-radius:16px">
+<p>Os grupos chamam-se <b>hextetos</b>. A primeira metade costuma ser a <b>rede (prefixo)</b> e a segunda, o <b>aparelho</b>. Quando o prefixo tem 64 bits, escrevemos <code>/64</code>.</p>
+<h2>3.3 As três regras para abreviar</h2>
+<ol><li><b>Regra 1:</b> em cada grupo, apague os zeros à esquerda. <code>0db8</code> vira <code>db8</code>; <code>0042</code> vira <code>42</code>; <code>0000</code> vira <code>0</code>.</li>
+<li><b>Regra 2:</b> uma sequência de grupos zerados pode ser trocada por <code>::</code>.</li>
+<li><b>Regra 3:</b> o <code>::</code> só pode aparecer <b>uma vez</b> no endereço.</li></ol>
+<p>Exemplo: <code>2001:0db8:00a3:0000:0000:0000:0042:8329</code> → regra 1 → <code>2001:db8:a3:0:0:0:42:8329</code> → regra 2 → <code>2001:db8:a3::42:8329</code>.</p>
+<div class="dica">⚠️ Por que só uma vez? Veja <code>2001::beba::c0ca</code>. Quantos grupos zerados há em cada <code>::</code>? Ninguém sabe: há mais de uma resposta possível. Isso é ambiguidade, e por isso é proibido. Se houver duas sequências de zeros, compacte a <b>maior</b> (se empatar, a primeira). E nunca troque um único grupo zerado por <code>::</code>: escreva <code>0</code>.</div>
+<div class="cartao"><h3>🔧 Experimente: compactador</h3><label for="v6in">Digite um endereço IPv6 (completo ou abreviado):</label><br><input id="v6in" style="width:100%;max-width:34rem" autocomplete="off" spellcheck="false" autocapitalize="off" value="2001:0db8:00a3:0000:0000:0000:0042:8329"><pre class="term" id="v6out" aria-live="polite"></pre></div>
+<div class="quiz" data-ok="b" data-msg-ok="Certo! Zeros à esquerda saem; o grupo todo zerado fica 0." data-msg-no="Na regra 1 só saem os zeros à esquerda: 0000 vira 0, e 0db8 vira db8."><p><b>🧪 Teste rápido:</b> aplicando só a regra 1, <code>0db8:0000:00a3</code> fica...</p><button type="button" data-o="a">db8:00:a3</button><button type="button" data-o="b">db8:0:a3</button><button type="button" data-o="c">db8::a3</button><p class="fb" aria-live="polite"></p></div>
+<h2>3.4 Os tipos de endereço</h2>
+<p>Pelo começo do endereço você já sabe para que ele serve:</p>
+<table class="tab"><thead><tr><th>Tipo</th><th>Começa com</th><th>Para que serve</th><th>Parecido no IPv4</th></tr></thead><tbody>
+<tr><td><b>Unicast global</b></td><td><code>2000::/3</code> (2xxx ou 3xxx)</td><td>Vale na internet inteira</td><td>IP público</td></tr>
+<tr><td><b>Link-local</b></td><td><code>fe80::/10</code></td><td>Só dentro da rede local, nasce sozinho</td><td>169.254.x.x</td></tr>
+<tr><td><b>ULA</b> (local única)</td><td><code>fc00::/7</code> (na prática <code>fd…</code>)</td><td>Rede interna da empresa, não sai para a internet</td><td>IP privado (192.168…)</td></tr>
+<tr><td><b>Multicast</b></td><td><code>ff00::/8</code></td><td>Fala com um grupo (ex.: <code>ff02::1</code> = todos da rede)</td><td>multicast (no lugar do broadcast)</td></tr></tbody></table>
+<p>Existe também o <b>anycast</b>: o mesmo endereço em vários servidores, e a mensagem vai ao <b>mais próximo</b>. É usado, por exemplo, em servidores DNS. E o <code>::1</code> é o <b>loopback</b>: o próprio computador.</p>
+<div class="fato">📌 <b>IPv6 não tem broadcast.</b> No lugar dele usa-se o multicast. Por isso você vê muito <code>ff02::</code> nas conversas de descoberta.</div>
+<p>O endereço <code>2001:db8::/32</code> é reservado para <b>exemplos e documentação</b>. Usamos nas aulas para não confundir com endereços reais.</p>
+<div class="quiz" data-ok="c" data-msg-ok="Certo! fe80 é link-local." data-msg-no="Quem começa com fe80 é link-local: vale só na rede local."><p><b>🧪 Teste rápido:</b> o endereço <code>fe80::1a2b</code> é de que tipo?</p><button type="button" data-o="a">Global</button><button type="button" data-o="b">Multicast</button><button type="button" data-o="c">Link-local</button><p class="fb" aria-live="polite"></p></div>
+<h2>3.5 Como o aparelho recebe o endereço</h2>
+<p>No IPv4 era o DHCP. No IPv6 há dois caminhos, e eles podem trabalhar juntos:</p>
+<ul><li><b>SLAAC:</b> o aparelho <b>monta o próprio endereço</b> a partir do prefixo que o roteador anuncia. Não precisa de servidor.</li><li><b>DHCPv6:</b> um <b>servidor DHCP</b> entrega o endereço (e o DNS), como no IPv4. A conversa chama-se <b>Solicit, Advertise, Request, Reply</b>.</li></ul>
+<div class="cartao"><button type="button" id="btnSl" class="alt">▶ Próximo passo</button> <button type="button" id="btnSlZ" class="alt">↺ Recomeçar</button> <label style="margin-left:1rem"><input type="radio" name="modo6" value="slaac" checked> SLAAC</label> <label><input type="radio" name="modo6" value="dhcp"> DHCPv6</label><pre class="term" id="slSaida" aria-live="polite">Escolha o modo e clique em Próximo passo.</pre></div>
+<div class="quiz" data-ok="a" data-msg-ok="Certo! No SLAAC o roteador só anuncia o prefixo." data-msg-no="No SLAAC não há servidor de endereços: o aparelho monta o seu a partir do prefixo anunciado."><p><b>🧪 Teste rápido:</b> qual jeito dispensa o servidor DHCP para dar o endereço?</p><button type="button" data-o="a">SLAAC</button><button type="button" data-o="b">DHCPv6</button><p class="fb" aria-live="polite"></p></div>
+<h2>3.6 O IPv6 que vem do provedor: prefixo delegado</h2>
+<p>No IPv4 o provedor entregava <b>um</b> IP à empresa. No IPv6 ele entrega um <b>bloco inteiro</b>, chamado <b>prefixo delegado</b>. O roteador da empresa o pede na porta WAN (por DHCPv6) e depois <b>reparte em pedaços /64, um por sub-rede</b> (setor).</p>
+<table class="tab"><thead><tr><th>Prefixo entregue</th><th>Sub-redes /64 possíveis</th><th>Serve para uma empresa?</th></tr></thead><tbody>
+<tr><td><code>/48</code></td><td>65.536</td><td>Sobra muito</td></tr>
+<tr><td><code>/56</code></td><td>256</td><td>Sim, com folga</td></tr>
+<tr><td><code>/60</code></td><td>16</td><td>Sim, para poucos setores</td></tr>
+<tr><td><code>/64</code></td><td>1</td><td>Só uma rede: <b>não dá para separar setores</b></td></tr></tbody></table>
+<div class="analogia"><b>🧩 Analogia:</b> o provedor entrega um <b>loteamento</b> (/56). O roteador divide em <b>256 terrenos</b> (/64) e dá um terreno para cada setor. Dentro de cada terreno há espaço de sobra para os aparelhos.</div>
+<p>Exemplo: o provedor entregou <code>2001:db8:a1b2:c00::/56</code>. O 4º grupo tem dois dígitos fixos (<code>c0</code>) e dois dígitos livres. O setor 1 fica com <code>2001:db8:a1b2:c01::/64</code>, o setor 2 com <code>…c02::/64</code>, e assim por diante.</p>
+<div class="fato">⚠️ <b>Sem NAT, quem protege?</b> Como cada aparelho tem endereço global, o roteador <b>não esconde</b> mais ninguém. A proteção passa a ser o <b>firewall</b>. Você vai configurá-lo na aula de segurança.</div>
+<div data-avancado><h2>3.7 Para ir além: SLAAC, DHCPv6 ou os dois?</h2><p>O roteador avisa, nas mensagens RA, se o aparelho deve usar só SLAAC, SLAAC mais DHCPv6 (apenas para DNS) ou DHCPv6 completo. No Windows e no Linux, o identificador da parte do aparelho costuma ser <b>aleatório e temporário</b>, para dificultar o rastreio. Em testes, <code>ipconfig</code> mostra vários endereços v6 no mesmo aparelho: o link-local, o global e o temporário.</p></div>
+<h2>Glossário rápido</h2><ul><li><b>IPv6:</b> endereço de 128 bits, escrito em 8 grupos hexadecimais.</li><li><b>Hexteto:</b> cada grupo de 4 dígitos hexadecimais.</li><li><b>Abreviação:</b> apagar zeros à esquerda e trocar uma sequência de zeros por ::, uma só vez.</li><li><b>Link-local:</b> endereço fe80 que só vale na rede local.</li><li><b>ULA:</b> endereço fd… de uso interno, sem saída para a internet.</li><li><b>SLAAC:</b> o aparelho monta o próprio endereço a partir do prefixo do roteador.</li><li><b>Prefixo delegado:</b> bloco de endereços que o provedor entrega ao roteador da empresa.</li></ul>
+<h2>Resumo (a cola da aula)</h2><ol class="resumo"><li>O IPv6 tem 128 bits: 8 grupos (hextetos) de 4 dígitos hexadecimais.</li><li>Regra 1: apague zeros à esquerda. Regra 2: troque zeros seguidos por ::. Regra 3: só uma vez.</li><li>Global começa com 2 ou 3; link-local com fe80; ULA com fd; multicast com ff.</li><li>Não existe broadcast no IPv6.</li><li>O aparelho recebe endereço por SLAAC (sozinho) ou por DHCPv6 (servidor).</li><li>O provedor entrega um prefixo (/56, por exemplo) e o roteador divide em /64 para cada setor.</li></ol></section>
+<section id="fazer"><div class="faixa f3"><span class="n">3</span>Fazer</div><h2>Sua missão: o IPv6 da empresa</h2><p>Siga os passos <b>na ordem</b>. Marque cada um quando terminar.</p>
+<ol class="passos"><li><label><input type="checkbox" class="chk"> <b>Passo 1:</b> digite sua matrícula e receba a sua atividade.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 2:</b> compacte os dois endereços e expanda o terceiro.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 3:</b> classifique os quatro endereços.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 4:</b> monte a sub-rede do setor a partir do prefixo do provedor.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 5:</b> clique em Conferir, responda o teste final e copie o código para o Moodle.</label></li></ol>
+<div class="cartao"><label for="mat"><b>Passo 1.</b> Digite sua matrícula (só números):</label><br><input id="mat" inputmode="numeric" autocomplete="off"> <button type="button" id="btnMat" class="alt">Gerar minha atividade</button></div>
+<div id="atividade" hidden><p>Esta atividade foi gerada <b>só para você</b>. O colega do lado recebe uma diferente.</p><div class="cartao"><h3>1. Compacte (use as 3 regras)</h3><p id="c1"></p><p>Compactado: <input class="v6" id="a1" style="width:100%;max-width:30rem" autocomplete="off" spellcheck="false" autocapitalize="off"></p><p id="c2"></p><p>Compactado: <input class="v6" id="a2" style="width:100%;max-width:30rem" autocomplete="off" spellcheck="false" autocapitalize="off"></p>
+<h3>2. Expanda (escreva os 8 grupos com 4 dígitos)</h3><p id="c3"></p><p>Completo: <input class="v6" id="a3" style="width:100%;max-width:34rem" autocomplete="off" spellcheck="false" autocapitalize="off"></p>
+<h3>3. Que tipo é?</h3><div id="tp"></div>
+<h3>4. O prefixo do provedor</h3><p id="pd"></p><p>Prefixo /64 do setor: <input class="v6" id="a4" style="width:100%;max-width:30rem" autocomplete="off" spellcheck="false" autocapitalize="off"></p></div><p><button type="button" id="btnConf" class="alt">Conferir</button> <span id="fbConf" role="status" aria-live="polite"></span></p>
+<details class="papel"><summary>🆘 Travou? Veja uma ajuda</summary><p>Compactar: 1) tire os zeros da esquerda de cada grupo (0000 vira 0). 2) Ache a maior sequência de grupos 0 seguidos e troque por ::. Só uma vez. Expandir: troque o :: pelos grupos 0 que faltam até completar 8 grupos, e complete cada grupo com zeros à esquerda até ter 4 dígitos. Tipo: 2 ou 3 = global; fe80 = link-local; fd = ULA; ff = multicast. Prefixo: o setor número k ocupa os dois últimos dígitos do 4º grupo, em hexadecimal (setor 10 = 0a, setor 11 = 0b, setor 12 = 0c). Escreva o prefixo compactado; pode ou não pôr /64 no fim.</p></details>
+<p class="cartao"><b>📋 Prática do laboratório:</b> Na prática do laboratório (Packet Tracer): ativar IPv6 no roteador, configurar um servidor DHCP e conferir os endereços com ipconfig. A ficha será entregue pela professora.</p></div></section>
+<section id="explicar" hidden><div class="faixa f4"><span class="n">4</span>Explicar</div><h2>Teste final</h2><p>Responda e veja o resultado na hora. Cada pergunta vale 1 ponto.</p>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="IPv6 tem 128 bits (IPv4 tem 32)."><p><b>1.</b> Quantos bits tem um endereço IPv6?</p><button type="button" data-o="a">128</button><button type="button" data-o="b">32</button><button type="button" data-o="c">64</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Com dois :: o endereço ficaria ambíguo. Só vale uma vez."><p><b>2.</b> Quantas vezes o :: pode aparecer num endereço?</p><button type="button" data-o="a">Uma só</button><button type="button" data-o="b">Duas</button><button type="button" data-o="c">Quantas quiser</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="No IPv6 não há broadcast."><p><b>3.</b> Qual destes NÃO existe no IPv6?</p><button type="button" data-o="a">Broadcast</button><button type="button" data-o="b">Multicast</button><button type="button" data-o="c">Unicast</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="De /56 para /64 são 8 bits: 2^8 = 256."><p><b>4.</b> O provedor entregou um /56. Quantas sub-redes /64 a empresa pode criar?</p><button type="button" data-o="a">256</button><button type="button" data-o="b">16</button><button type="button" data-o="c">1</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="A ULA (fd…) é o parecido com o IP privado."><p><b>5.</b> O que é a ULA?</p><button type="button" data-o="a">Endereço interno da empresa, sem saída para a internet</button><button type="button" data-o="b">Endereço público do provedor</button><button type="button" data-o="c">Endereço do roteador do provedor</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Cada aparelho tem endereço global; o firewall faz a proteção."><p><b>6.</b> Sem NAT no IPv6, quem protege a rede da empresa?</p><button type="button" data-o="a">O firewall</button><button type="button" data-o="b">Nada, é perigoso mesmo</button><button type="button" data-o="c">O cabo</button><p class="fb" aria-live="polite"></p></div>
+<button type="button" id="btnFim" class="alt">Ver meu resultado</button>
+<div id="final" hidden><p id="resumo" class="res"></p><p>Seu código de conclusão (copie e cole no Moodle):</p><div class="codigo" id="codigo" tabindex="0"></div>
+<p><button type="button" id="btnCopiar" class="alt">Copiar código</button> <span id="fbCopiar" role="status" aria-live="polite"></span></p><p class="dica">A matrícula que vale é a que você digitou na parte "Fazer" (<b id="matUsada"></b>).</p>
+<p class="dica">Cole o código no Moodle. Ele mostra quem você é (pela matrícula) e quantos pontos fez. As suas escolhas na atividade entram na conta dos pontos.</p></div></section><nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula02.html">← Aula anterior: Ligar ao provedor: demarcação, fibra e ONT, PPPoE, IP público, CGNAT</a><a href="../../aulas/t3/aula04.html">Próxima aula: DNS, web (HTTP) e e-mail →</a></nav></div></div></main>
   <footer class="site-footer" role="contentinfo">
     <div class="footer-container">
       <p class="footer-brand">Redes de Computadores · Profª Angelita Rettore de Araujo</p>
@@ -45,5 +105,50 @@
       <p class="footer-year">© 2027 · Técnico em Informática</p>
     </div>
   </footer>
-</body>
+<script src="../../js/validacao.js"></script><script src="../../js/aula.js"></script><script>
+const AULA={cod:"C3",total:4};
+
+let feito=false;
+function v6parse(s){ s=(s||'').trim().toLowerCase(); if(!/^[0-9a-f:]+$/.test(s))return null; const d=s.split('::'); if(d.length>2)return null;
+ const a=d[0]?d[0].split(':'):[], b=(d.length==2&&d[1])?d[1].split(':'):[];
+ if(d.length==1&&a.length!=8)return null; if(d.length==2&&a.length+b.length>7)return null;
+ if([...a,...b].some(x=>!/^[0-9a-f]{1,4}$/.test(x)))return null;
+ const mid=d.length==2?Array(8-a.length-b.length).fill('0'):[];
+ return [...a,...mid,...b].map(x=>parseInt(x,16)); }
+function v6full(g){return g.map(x=>x.toString(16).padStart(4,'0')).join(':');}
+function v6comp(g){ let best=-1,bl=0; for(let i=0;i<8;){ if(g[i]===0){let j=i;while(j<8&&g[j]===0)j++; if(j-i>bl){bl=j-i;best=i;} i=j;} else i++; }
+ const h=g.map(x=>x.toString(16)); if(bl<2)return h.join(':'); return h.slice(0,best).join(':')+'::'+h.slice(best+bl).join(':'); }
+function PR(seed,sal){let x=((seed+sal*7919)>>>0)||1; return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0; return x/4294967296;};}
+function mkEnd(r){ const g=[0x2001,0x0db8]; for(let i=2;i<8;i++){ g.push(i%2?1+Math.floor(r()*255):1+Math.floor(r()*65534)); }
+ const len=2+Math.floor(r()*3), st=2+Math.floor(r()*(8-len-1)); for(let i=st;i<st+len;i++)g[i]=0; return g; }
+const EX=[['2001:db8:1f::10',0],['2a01:4f8:c0:2::5',0],['fe80::1a2b:3c4d:5e6f:7788',1],['fe80::a00:27ff:fe4e:66a1',1],['fd12:3456:789a::2',2],['fd00:abcd:1::7',2],['ff02::1',3],['ff02::2',3],['ff05::1:3',3]];
+const TP=['Global','Link-local','ULA','Multicast'];
+AULA.gerar=S=>{ const r=PR(S.seed,3);
+ S.g=[mkEnd(r),mkEnd(r),mkEnd(r)];
+ $('#c1').innerHTML='Endereço A: <code>'+v6full(S.g[0])+'</code>'; $('#c2').innerHTML='Endereço B: <code>'+v6full(S.g[1])+'</code>'; $('#c3').innerHTML='Compactado: <code>'+v6comp(S.g[2])+'</code>';
+ S.ex=embaralha(EX,S.m,'c3e').slice(0,4);
+ $('#tp').innerHTML=S.ex.map((x,i)=>'<p><code>'+x[0]+'</code> é <select class="tp" data-i="'+i+'"><option value="">escolha...</option>'+TP.map((t,k)=>'<option value="'+k+'">'+t+'</option>').join('')+'</select></p>').join('');
+ const A=0x1000+Math.floor(r()*0xefff), B=0x10+Math.floor(r()*0xdf), K=1+Math.floor(r()*14); S.k=K;
+ S.pre=[0x2001,0x0db8,A,(B<<8)|K,0,0,0,0];
+ $('#pd').innerHTML='O provedor entregou à empresa o prefixo <code>2001:db8:'+A.toString(16)+':'+B.toString(16)+'00::/56</code>. O <b>setor número '+K+'</b> (em hexadecimal: <code>'+K.toString(16).padStart(2,'0')+'</code>) recebe a sub-rede /64 correspondente.';
+ document.querySelectorAll('.v6').forEach(i=>i.value=''); $('#fbConf').textContent=''; feito=false; };
+$('#btnConf').onclick=()=>{ if(!S)return; const v=id=>$(id).value.trim(); const tp=[...document.querySelectorAll('.tp')];
+ if(!v('#a1')||!v('#a2')||!v('#a3')||!v('#a4')||tp.some(x=>!x.value)){$('#fbConf').textContent='Responda tudo antes de conferir.';return;}
+ const ok1=v('#a1').toLowerCase()===v6comp(S.g[0])&&v('#a2').toLowerCase()===v6comp(S.g[1]);
+ const ok2=v('#a3').toLowerCase()===v6full(S.g[2]);
+ const ok3=tp.every(x=>+x.value===S.ex[+x.dataset.i][1]);
+ const pg=v6parse(v('#a4').replace(/\/64$/,'')); const ok4=!!pg&&v6full(pg)===v6full(S.pre);
+ S.ac=(ok1?1:0)+(ok2?1:0)+(ok3?1:0)+(ok4?1:0); feito=true;
+ $('#fbConf').textContent=(ok1?'✔ Compactação certa. ':'✖ Compactação: tire os zeros da esquerda e troque a maior sequência de zeros por ::. ')+(ok2?'✔ Expansão certa. ':'✖ Expansão: complete 8 grupos de 4 dígitos. ')+(ok3?'✔ Tipos certos. ':'✖ Tipos: veja como o endereço começa. ')+(ok4?'✔ Prefixo certo.':'✖ Prefixo: coloque o número do setor nos dois últimos dígitos do 4º grupo.'); };
+AULA.pronto=S=>feito?null:"Responda tudo e clique em Conferir, na parte Fazer.";
+AULA.pontos=S=>S.ac;
+function mostra(){ const g=v6parse($('#v6in').value); $('#v6out').textContent=g?('Completo:    '+v6full(g)+'\nCompactado:  '+v6comp(g)):'Endereço inválido. Lembre: 8 grupos de até 4 dígitos (0-9, a-f) e no máximo um ::.'; }
+$('#v6in').oninput=mostra; mostra();
+const TS={slaac:["1. O aparelho liga e cria um endereço link-local (fe80::…) para falar só na rede local.","2. Ele manda um RS (Router Solicitation) ao grupo ff02::2: \"tem roteador aí?\".","3. O roteador responde com um RA (Router Advertisement): \"o prefixo é 2001:db8:a1b2:c01::/64 e o gateway sou eu\".","4. O aparelho monta o seu endereço global: prefixo + identificador próprio.","5. DAD: ele pergunta \"alguém já usa este endereço?\". Ninguém responde: está confirmado.","6. Pronto. Sem servidor de endereços. O DNS vem no próprio RA ou por DHCPv6."],dhcp:["1. SOLICIT: o aparelho pergunta a ff02::1:2 \"tem servidor DHCPv6?\".","2. ADVERTISE: o servidor responde \"posso entregar este endereço\".","3. REQUEST: o aparelho pede o endereço oferecido.","4. REPLY: o servidor confirma e entrega endereço, tempo de uso e DNS.","5. Compare com o IPv4: Discover, Offer, Request, Ack. A ideia é a mesma, os nomes mudam.","6. O gateway ainda vem do RA do roteador: o DHCPv6 não entrega gateway."]};
+let ix=0; const md=()=>document.querySelector('input[name=modo6]:checked').value;
+$('#btnSl').onclick=()=>{ const l=TS[md()]; if(ix>=l.length)ix=0; $('#slSaida').textContent=l.slice(0,ix+1).join('\n'); ix++; $('#btnSl').textContent=ix>=l.length?'↺ Ver de novo':'▶ Próximo passo'; };
+$('#btnSlZ').onclick=()=>{ix=0;$('#slSaida').textContent='Escolha o modo e clique em Próximo passo.';$('#btnSl').textContent='▶ Próximo passo';};
+document.querySelectorAll('input[name=modo6]').forEach(r=>r.onchange=()=>$('#btnSlZ').onclick());
+
+</script></body>
 </html>

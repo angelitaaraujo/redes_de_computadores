@@ -31,13 +31,59 @@
       </div>
     </div>
   </header>
-<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">Aula 5: FTP e SSH; publicar um serviço para fora (redirecionamento de porta)</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p></div></section><div class="main-content"><div class="aula-corpo">
-<p class="constr"><b>Em construção.</b> Esta página já tem o lugar de cada parte e será escrita no modelo da <a href="../t1/aula01.html">aula 1</a>.</p>
-<div class="faixa f1"><span class="n">1</span>Pergunta</div><p><i>Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</i></p>
-<div class="faixa f2"><span class="n">2</span>Ver</div><h3>FTP e SSH; publicar um serviço para fora (redirecionamento de porta)</h3><p>Teoria curta, vídeo e animação interativa entram aqui.</p>
-<div class="faixa f3"><span class="n">3</span>Fazer</div><p><b>Prática da aula:</b> Packet Tracer: FTP e SSH + porta no roteador de borda</p><p>Link da ficha da prática e campo de matrícula (dados individuais) entram aqui.</p>
-<div class="faixa f4"><span class="n">4</span>Explicar</div><p>Exercícios com resposta imediata e código de conclusão entram aqui.</p>
-<nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula04.html">← Aula anterior: DNS, web (HTTP) e e-mail</a><a href="../../aulas/t3/aula06.html">Próxima aula: Linha de comando Linux para diagnóstico →</a></nav></div></div></main>
+<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><div class="aula-hero"><div><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">FTP e SSH; publicar um serviço para fora (redirecionamento de porta)</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p><p><span class="selo">Aula 5</span><span class="selo">Missão: publicar um serviço da empresa na internet</span></p><nav class="partes" aria-label="Partes da aula"><a href="#pergunta">1 Pergunta</a><a href="#ver">2 Ver</a><a href="#fazer">3 Fazer</a><a href="#explicar">4 Explicar</a></nav></div><img src="../../img/redirecionamento.svg" alt="Um visitante na internet acessa o IP público da empresa na porta 2222; o roteador redireciona para o servidor 192.168.10.20 na porta 22."></div></div></section><div class="main-content"><div class="aula-corpo"><p id="aviso" class="chamada" role="alert" tabindex="-1" hidden></p><div class="cartao comeco"><h3>🎯 Antes de começar</h3><p><b>Tempo:</b> cerca de 50 minutos. <b>Precisa de:</b> o computador do laboratório. A prática usa o Packet Tracer (servidor FTP e regras de redirecionamento) e o terminal para SSH.</p><p><b>Ao final desta aula você vai conseguir:</b></p><ul><li>explicar o que fazem o FTP e o SSH, e por que o SSH é mais seguro;</li><li>usar o comando ssh (e saber o que é a chave pública e a privada);</li><li>criar uma regra de redirecionamento de porta no roteador;</li><li>diagnosticar por que um serviço publicado não abre de fora.</li></ul><p class="dica">💡 Esta página explica tudo desde o zero. Vá na ordem e responda os testes rápidos: eles dão a resposta na hora.</p></div>
+<section id="pergunta"><div class="faixa f1"><span class="n">1</span>Pergunta</div><h2>O servidor da empresa funciona dentro da rede. Como o dono acessa o sistema de casa?</h2><p>A empresa tem um servidor de arquivos e um servidor onde a TI faz manutenção. Dentro da empresa tudo funciona. Mas o técnico quer entrar <b>de casa</b>, e o dono quer abrir o sistema <b>no celular, pela internet</b>.</p><p>O problema: o servidor tem um IP <b>privado</b> (192.168...), que não existe na internet. O que existe é o <b>IP público do roteador</b>. A solução é ensinar o roteador a <b>redirecionar</b> certas portas para dentro. Antes, você conhece os dois protocolos mais usados para administrar servidores: <b>FTP</b> e <b>SSH</b>.</p><p class="missao"><b>🎮 Sua missão nesta aula:</b> criar a regra de redirecionamento certa, montar o comando ssh e descobrir por que um serviço publicado não responde.</p></section>
+<section id="ver"><div class="faixa f2"><span class="n">2</span>Ver</div><h2>5.1 FTP: enviar e baixar arquivos</h2>
+<p>O <b>FTP</b> (porta 21) serve para <b>transferir arquivos</b> entre um computador e um servidor. É antigo e simples. O problema: <b>usuário e senha viajam em texto puro</b>. Quem estiver "escutando" o cabo (ou o Wi-Fi) enxerga tudo.</p>
+<div class="fato">⚠️ Por isso hoje se prefere o <b>SFTP</b> (arquivos dentro de uma conexão SSH, porta 22) ou o <b>FTPS</b> (FTP com criptografia). Use FTP puro só em laboratório, dentro de rede fechada.</div>
+<h2>5.2 SSH: o terminal do servidor, a distância</h2>
+<p>O <b>SSH</b> (porta 22) abre um <b>terminal remoto criptografado</b>. É como sentar no servidor, só que de longe. É a ferramenta de todo administrador de rede.</p>
+<pre class="term">$ ssh admin@192.168.10.20
+admin@192.168.10.20's password: ********
+admin@servidor:~$ hostname
+servidor
+admin@servidor:~$ exit</pre>
+<p>O formato é <code>ssh usuario@endereco</code>. Se o serviço estiver em outra porta, usa-se <code>-p</code>: <code>ssh -p 2222 admin@187.45.12.9</code>. Para <b>copiar um arquivo</b> por SSH, existe o <code>scp</code>: <code>scp relatorio.pdf admin@192.168.10.20:/home/admin/</code>.</p>
+<h3>Senha ou chave?</h3>
+<p>Em vez de senha, o SSH aceita um <b>par de chaves</b>: uma <b>chave pública</b> (pode ficar no servidor, não é segredo) e uma <b>chave privada</b> (fica só com você, <b>nunca</b> se envia). Quem tem a privada prova quem é, sem digitar senha.</p>
+<div class="analogia"><b>🧩 Analogia:</b> a chave pública é o <b>cadeado</b> que você instala na porta do servidor. A chave privada é a <b>única chave</b> que abre esse cadeado. Pode dar o cadeado para todo mundo; a chave, não.</div>
+<p>Na primeira conexão, o SSH mostra a <b>impressão digital</b> (fingerprint) do servidor e pergunta se você confia. Ele guarda a resposta; se um dia a impressão mudar, ele avisa: pode ser um impostor no meio do caminho.</p>
+<div class="quiz" data-ok="b" data-msg-ok="Certo! A privada nunca sai do seu computador." data-msg-no="A chave privada é só sua. O que se espalha é a chave pública."><p><b>🧪 Teste rápido:</b> qual chave você pode entregar ao servidor?</p><button type="button" data-o="a">A privada</button><button type="button" data-o="b">A pública</button><button type="button" data-o="c">As duas</button><p class="fb" aria-live="polite"></p></div>
+<h2>5.3 Publicar um serviço: o redirecionamento de porta</h2>
+<p>A rede da empresa usa <b>NAT</b>: de fora, só se vê o <b>IP público do roteador</b>. Quando chega uma conexão, o roteador não sabe para qual aparelho entregar. A solução é uma <b>regra de redirecionamento de porta</b> (<i>port forwarding</i>, ou DNAT):</p>
+<table class="tab"><thead><tr><th>Porta de fora</th><th>→ IP de dentro</th><th>Porta de dentro</th><th>Para quê</th></tr></thead><tbody>
+<tr><td>2222</td><td>192.168.10.20</td><td>22</td><td>SSH da TI</td></tr>
+<tr><td>8080</td><td>192.168.10.10</td><td>80</td><td>Site da empresa</td></tr></tbody></table>
+<p>Leia a primeira linha: "tudo o que chegar ao IP público na porta <b>2222</b> vá para o servidor <b>192.168.10.20</b>, porta <b>22</b>". A porta de fora pode ser diferente da de dentro: usar 2222 em vez de 22 reduz os ataques automáticos.</p>
+<img src="../../img/redirecionamento.svg" alt="Visitante na internet, roteador com IP público e regra, servidor interno." style="max-width:100%;border-radius:16px">
+<h2>5.4 O que precisa estar certo (as 4 condições)</h2>
+<ol><li><b>IP público de verdade</b> na porta WAN (não CGNAT, como você viu na aula 2).</li><li><b>Regra apontando para o IP certo</b>. Para o servidor não trocar de IP, use <b>IP fixo</b> ou uma <b>reserva no DHCP</b>.</li><li><b>Serviço escutando</b> no servidor, na porta combinada (confira com <code>ss -tulnp</code>).</li><li><b>Firewall do servidor</b> liberando essa porta.</li></ol>
+<h2>5.5 Simulador: por que não abre de fora?</h2>
+<p>Mude as condições e clique em <b>Testar de fora</b>. O simulador conta onde o pacote parou.</p>
+<div class="cartao"><p>IP da porta WAN: <select id="sWan"><option value="pub">187.45.12.9 (público)</option><option value="cg">100.72.5.9 (CGNAT)</option></select></p><p>A regra aponta para: <select id="sRegra"><option value="ok">192.168.10.20 (o IP certo)</option><option value="err">192.168.10.30 (IP errado)</option></select></p><p>Firewall do servidor: <select id="sFw"><option value="lib">libera a porta 22</option><option value="blq">bloqueia a porta 22</option></select></p><p>Serviço SSH no servidor: <select id="sSrv"><option value="on">escutando na 22</option><option value="off">parado</option></select></p><p><button type="button" id="btnSim" class="alt">▶ Testar de fora</button></p><pre class="term" id="simSaida" aria-live="polite">Ajuste as opções e clique em Testar de fora.</pre></div>
+<div class="quiz" data-ok="a" data-msg-ok="Certo! Sem IP público o pacote nem chega até o roteador da empresa." data-msg-no="Com IP de CGNAT o roteador é compartilhado pelo provedor: não adianta regra nenhuma."><p><b>🧪 Teste rápido:</b> o IP da WAN é 100.72.5.9. A regra de redirecionamento vai resolver?</p><button type="button" data-o="a">Não: é CGNAT</button><button type="button" data-o="b">Sim, sempre</button><button type="button" data-o="c">Só se a porta for 80</button><p class="fb" aria-live="polite"></p></div>
+<h2>5.6 Recusada ou sem resposta? Uma pista valiosa</h2>
+<ul><li><b>Connection refused</b> (recusada): o pacote <b>chegou</b> ao servidor, mas <b>nenhum programa escuta</b> naquela porta. O serviço está parado.</li><li><b>Timed out</b> (tempo esgotado): o pacote <b>não voltou</b>. Foi descartado no caminho: firewall, regra errada, CGNAT.</li></ul>
+<div class="dica">Fechar uma porta pelo firewall costuma dar <b>silêncio</b> (timed out). Já um serviço parado dá <b>recusa</b> imediata. Essa diferença economiza muita procura.</div>
+<div data-avancado><h2>5.7 Para ir além</h2><p>Expor o SSH direto na internet atrai milhares de tentativas automáticas por dia. Boas práticas: trocar a porta, usar só chave (desligar senha), bloquear o usuário root e limitar tentativas. Uma alternativa melhor é uma <b>VPN</b>: o técnico entra na VPN e acessa o servidor como se estivesse dentro da empresa, sem abrir porta nenhuma.</p></div>
+<h2>Glossário rápido</h2><ul><li><b>FTP:</b> protocolo antigo de transferência de arquivos, sem criptografia (porta 21).</li><li><b>SFTP / scp:</b> transferência de arquivos dentro do SSH (porta 22).</li><li><b>SSH:</b> terminal remoto criptografado (porta 22).</li><li><b>Chave pública e privada:</b> o cadeado que se espalha e a chave que fica só com você.</li><li><b>Redirecionamento de porta:</b> regra do roteador que manda uma porta de fora para um servidor de dentro.</li><li><b>Reserva DHCP:</b> o DHCP sempre entrega o mesmo IP para o mesmo aparelho.</li><li><b>Refused x timed out:</b> recusada: ninguém escuta na porta; tempo esgotado: o pacote foi descartado.</li></ul>
+<h2>Resumo (a cola da aula)</h2><ol class="resumo"><li>FTP envia senha em texto puro; prefira SFTP ou FTPS.</li><li>SSH abre um terminal remoto seguro: ssh usuario@endereco, e -p para outra porta.</li><li>Chave pública vai ao servidor; chave privada nunca sai do seu computador.</li><li>Para publicar um serviço: regra porta de fora → IP de dentro : porta de dentro.</li><li>Precisa de IP público (não CGNAT), regra certa, serviço escutando e firewall liberado.</li><li>Recusada = serviço parado; tempo esgotado = pacote descartado no caminho.</li></ol></section>
+<section id="fazer"><div class="faixa f3"><span class="n">3</span>Fazer</div><h2>Sua missão: publicar o serviço da empresa</h2><p>Siga os passos <b>na ordem</b>. Marque cada um quando terminar.</p>
+<ol class="passos"><li><label><input type="checkbox" class="chk"> <b>Passo 1:</b> digite sua matrícula e receba o pedido do dono da empresa.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 2:</b> preencha a regra de redirecionamento.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 3:</b> diagnostique três chamados de técnicos.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 4:</b> escolha o comando ssh certo e o protocolo seguro.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 5:</b> clique em Conferir, responda o teste final e copie o código para o Moodle.</label></li></ol>
+<div class="cartao"><label for="mat"><b>Passo 1.</b> Digite sua matrícula (só números):</label><br><input id="mat" inputmode="numeric" autocomplete="off"> <button type="button" id="btnMat" class="alt">Gerar minha atividade</button></div>
+<div id="atividade" hidden><p>Esta atividade foi gerada <b>só para você</b>. O colega do lado recebe uma diferente.</p><div class="cartao"><h3>1. A regra de redirecionamento</h3><p id="pedido"></p><table class="tab" id="tdev"></table>
+<p>Porta de fora: <input id="rpf" inputmode="numeric" style="width:6rem"> &nbsp; IP de dentro: <select id="rip"></select> &nbsp; Porta de dentro: <select id="rpd"></select></p>
+<h3>2. Três chamados: qual é a causa?</h3><div id="ch"></div>
+<h3>3. O comando para entrar de casa</h3><p id="cm"></p><select id="rcm"></select>
+<h3>4. Qual protocolo?</h3><div id="pr"></div></div><p><button type="button" id="btnConf" class="alt">Conferir</button> <span id="fbConf" role="status" aria-live="polite"></span></p>
+<details class="papel"><summary>🆘 Travou? Veja uma ajuda</summary><p>Regra: porta de fora é a que o dono pediu; o IP de dentro é o do aparelho certo na tabela; a porta de dentro é a do serviço (web 80, SSH 22, FTP 21, RDP 3389). Chamados: IP da WAN começando com 100.64 a 100.127 = CGNAT; regra apontando para IP diferente do que o servidor tem = IP errado (falta reserva); serviço que não aparece no ss = parado; serviço aparece mas não responde de fora e dá tempo esgotado = firewall. Comando: ssh -p PORTA usuario@IP (a porta de FORA, com letra p minúscula). Protocolos: FTP = texto puro; SFTP = arquivos seguros pela 22; scp = copiar com um comando por SSH.</p></details>
+<p class="cartao"><b>📋 Prática do laboratório:</b> Na prática do laboratório: criar um servidor FTP no Packet Tracer, publicar a porta no roteador e acessar por SSH em um servidor Linux do laboratório. A ficha será entregue pela professora.</p></div></section>
+<section id="explicar" hidden><div class="faixa f4"><span class="n">4</span>Explicar</div><h2>Teste final</h2><p>Responda e veja o resultado na hora. Cada pergunta vale 1 ponto.</p>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="O FTP não criptografa."><p><b>1.</b> Qual é o problema do FTP comum?</p><button type="button" data-o="a">Senha em texto puro</button><button type="button" data-o="b">É muito rápido</button><button type="button" data-o="c">Só funciona em Wi-Fi</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="SSH é 22."><p><b>2.</b> O SSH usa a porta...</p><button type="button" data-o="a">22</button><button type="button" data-o="b">21</button><button type="button" data-o="c">80</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Nunca se envia a chave privada."><p><b>3.</b> A chave privada deve...</p><button type="button" data-o="a">ficar só com você</button><button type="button" data-o="b">ser enviada ao servidor</button><button type="button" data-o="c">ser publicada na internet</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Se ninguém escuta, o servidor recusa na hora."><p><b>4.</b> Um serviço parado no servidor gera...</p><button type="button" data-o="a">Connection refused (recusada)</button><button type="button" data-o="b">Timed out sempre</button><button type="button" data-o="c">Nada: funciona normal</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Se o IP mudar, a regra aponta para o lugar errado."><p><b>5.</b> Para o servidor manter o IP da regra, use...</p><button type="button" data-o="a">IP fixo ou reserva DHCP</button><button type="button" data-o="b">Um cabo mais curto</button><button type="button" data-o="c">IPv6 só</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Sem IP público ninguém de fora chega até o seu roteador."><p><b>6.</b> Por que o CGNAT atrapalha publicar um servidor?</p><button type="button" data-o="a">O roteador da empresa não tem IP público</button><button type="button" data-o="b">A fibra é lenta</button><button type="button" data-o="c">O DNS some</button><p class="fb" aria-live="polite"></p></div>
+<button type="button" id="btnFim" class="alt">Ver meu resultado</button>
+<div id="final" hidden><p id="resumo" class="res"></p><p>Seu código de conclusão (copie e cole no Moodle):</p><div class="codigo" id="codigo" tabindex="0"></div>
+<p><button type="button" id="btnCopiar" class="alt">Copiar código</button> <span id="fbCopiar" role="status" aria-live="polite"></span></p><p class="dica">A matrícula que vale é a que você digitou na parte "Fazer" (<b id="matUsada"></b>).</p>
+<p class="dica">Cole o código no Moodle. Ele mostra quem você é (pela matrícula) e quantos pontos fez. As suas escolhas na atividade entram na conta dos pontos.</p></div></section><nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula04.html">← Aula anterior: DNS, web (HTTP) e e-mail</a><a href="../../aulas/t3/aula06.html">Próxima aula: Linha de comando Linux para diagnóstico →</a></nav></div></div></main>
   <footer class="site-footer" role="contentinfo">
     <div class="footer-container">
       <p class="footer-brand">Redes de Computadores · Profª Angelita Rettore de Araujo</p>
@@ -45,5 +91,55 @@
       <p class="footer-year">© 2027 · Técnico em Informática</p>
     </div>
   </footer>
-</body>
+<script src="../../js/validacao.js"></script><script src="../../js/aula.js"></script><script>
+const AULA={cod:"C5",total:4};
+
+let feito=false;
+function PR(seed,sal){let x=((seed+sal*7919)>>>0)||1; return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0; return x/4294967296;};}
+const DEV=[['Servidor web',80],['Servidor SSH da TI',22],['Servidor de arquivos FTP',21],['Servidor de área de trabalho remota',3389]];
+const PORTAS=[21,22,80,3389];
+const CAUSAS=['CGNAT: a empresa não tem IP público','A regra aponta para um IP que o servidor não tem mais','O serviço está parado (ninguém escuta na porta)','O firewall do servidor bloqueia a porta'];
+const PROT=[['Protocolo que envia usuário e senha em texto puro','FTP'],['Transferir arquivos com criptografia pela porta 22','SFTP'],['Copiar um arquivo com um só comando, usando o SSH','scp']];
+const PN=['FTP','SFTP','scp'];
+AULA.gerar=S=>{ const r=PR(S.seed,5);
+ const base=[10,30,50,70].map(b=>b+Math.floor(r()*18)); S.dev=DEV.map((d,i)=>[d[0],'192.168.10.'+base[i],d[1]]);
+ S.pd=S.dev[Math.floor(r()*4)]; S.pf=2000+Math.floor(r()*7000);
+ $('#pedido').innerHTML='O dono pede: <b>publicar o '+S.pd[0].toLowerCase()+'</b> na internet, usando a <b>porta '+S.pf+'</b> do IP público do roteador.';
+ $('#tdev').innerHTML='<thead><tr><th>Aparelho</th><th>IP interno</th><th>Programa</th></tr></thead><tbody>'+S.dev.map(d=>'<tr><td>'+d[0]+'</td><td>'+d[1]+'</td><td>porta '+d[2]+'</td></tr>').join('')+'</tbody>';
+ $('#rip').innerHTML='<option value="">escolha...</option>'+embaralha(S.dev.map(d=>d[1]),S.m,'c5i').map(v=>'<option>'+v+'</option>').join('');
+ $('#rpd').innerHTML='<option value="">escolha...</option>'+PORTAS.map(v=>'<option>'+v+'</option>').join('');
+ $('#rpf').value='';
+ const tipos=[0,1,2,3]; S.tc=embaralha(tipos,S.m,'c5t').slice(0,3);
+ const w=70+Math.floor(r()*50), a=20+Math.floor(r()*30), b=a+1+Math.floor(r()*9);
+ const T=[ 'Chamado: a porta WAN do roteador mostra o IP <b>100.'+w+'.5.9</b>. A regra está certa e de fora nada abre.',
+  'Chamado: a regra aponta para <b>192.168.10.'+b+'</b>, mas o servidor agora está com <b>192.168.10.'+a+'</b> (o DHCP trocou). De fora dá tempo esgotado.',
+  'Chamado: o <code>ss -tulnp</code> do servidor <b>não lista</b> a porta do serviço. De fora aparece "connection refused".',
+  'Chamado: o serviço aparece no <code>ss</code>, a regra e o IP da WAN estão certos, mas de fora dá tempo esgotado. O <code>ufw</code> mostra <b>DENY</b> para a porta.'];
+ $('#ch').innerHTML=S.tc.map((t,i)=>'<p>'+T[t]+'<br>Causa: <select class="cs" data-i="'+i+'"><option value="">escolha...</option>'+CAUSAS.map((c,k)=>'<option value="'+k+'">'+c+'</option>').join('')+'</select></p>').join('');
+ const U=['admin','ti','suporte','tecnico'][Math.floor(r()*4)], P='187.45.'+(10+Math.floor(r()*100))+'.'+(2+Math.floor(r()*200)), X=2000+Math.floor(r()*7000);
+ S.cmd='ssh -p '+X+' '+U+'@'+P; const op=[S.cmd,'ssh -P '+X+' '+U+'@'+P,'ssh '+U+'@'+P+':'+X,'ssh -p '+P+' '+U+'@'+X];
+ $('#cm').innerHTML='O técnico <b>'+U+'</b> quer entrar de casa no servidor SSH. O IP público da empresa é <b>'+P+'</b> e a regra usa a porta de fora <b>'+X+'</b>. Qual comando ele digita?';
+ $('#rcm').innerHTML='<option value="">escolha...</option>'+embaralha(op,S.m,'c5c').map(c=>'<option>'+c+'</option>').join('');
+ S.pr=embaralha(PROT,S.m,'c5p'); $('#pr').innerHTML=S.pr.map((p,i)=>'<p>'+p[0]+': <select class="pp" data-i="'+i+'"><option value="">escolha...</option>'+PN.map(n=>'<option>'+n+'</option>').join('')+'</select></p>').join('');
+ $('#fbConf').textContent=''; feito=false; };
+$('#btnConf').onclick=()=>{ if(!S)return; const cs=[...document.querySelectorAll('.cs')],pp=[...document.querySelectorAll('.pp')];
+ if(!$('#rpf').value.trim()||!$('#rip').value||!$('#rpd').value||cs.some(x=>!x.value)||!$('#rcm').value||pp.some(x=>!x.value)){$('#fbConf').textContent='Responda tudo antes de conferir.';return;}
+ const ok1=+$('#rpf').value.trim()===S.pf&&$('#rip').value===S.pd[1]&&+$('#rpd').value===S.pd[2];
+ const ok2=cs.every(x=>+x.value===S.tc[+x.dataset.i]); const ok3=$('#rcm').value===S.cmd; const ok4=pp.every(x=>x.value===S.pr[+x.dataset.i][1]);
+ S.ac=(ok1?1:0)+(ok2?1:0)+(ok3?1:0)+(ok4?1:0); feito=true;
+ $('#fbConf').textContent=(ok1?'✔ Regra certa. ':'✖ Regra: porta de fora é a pedida, o IP é o do aparelho certo, a porta de dentro é a do serviço. ')+(ok2?'✔ Chamados certos. ':'✖ Chamados: IP 100.x é CGNAT; refused é serviço parado; tempo esgotado com ufw DENY é firewall. ')+(ok3?'✔ Comando certo. ':'✖ Comando: ssh -p PORTA-DE-FORA usuario@IP. ')+(ok4?'✔ Protocolos certos.':'✖ Protocolos: FTP é texto puro, SFTP é seguro pela 22, scp copia por SSH.'); };
+AULA.pronto=S=>feito?null:"Responda tudo e clique em Conferir, na parte Fazer.";
+AULA.pontos=S=>S.ac;
+$('#btnSim').onclick=()=>{ const L=['1. O visitante manda um pacote para 187.45.12.9, porta 2222.']; const w=$('#sWan').value, rg=$('#sRegra').value, fw=$('#sFw').value, sv=$('#sSrv').value;
+ if(w==='cg'){ L.push('2. ✖ O pacote chega ao CGNAT do provedor. Ele não sabe de qual cliente é a porta 2222. O pacote morre aqui.','   Resultado: tempo esgotado (timed out).'); }
+ else{ L.push('2. ✔ O roteador da empresa recebe e consulta a regra: porta 2222 → servidor, porta 22.');
+  if(rg==='err'){ L.push('3. ✖ A regra manda para 192.168.10.30, mas o servidor é o .20. Ninguém responde nesse IP.','   Resultado: tempo esgotado (timed out).'); }
+  else{ L.push('3. ✔ O pacote é enviado a 192.168.10.20, porta 22.');
+   if(fw==='blq'){ L.push('4. ✖ O firewall do servidor descarta o pacote em silêncio.','   Resultado: tempo esgotado (timed out).'); }
+   else{ L.push('4. ✔ O firewall deixa passar.');
+    if(sv==='off'){ L.push('5. ✖ Nenhum programa escuta na porta 22. O servidor responde na hora que recusa.','   Resultado: connection refused (recusada).'); }
+    else{ L.push('5. ✔ O SSH responde. O roteador troca os endereços de volta e devolve ao visitante.','   Resultado: ✔ conexão aberta! O serviço está publicado.'); } } } }
+ $('#simSaida').textContent=L.join('\n'); };
+
+</script></body>
 </html>

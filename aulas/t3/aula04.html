@@ -31,13 +31,77 @@
       </div>
     </div>
   </header>
-<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">Aula 4: DNS, web (HTTP) e e-mail</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p></div></section><div class="main-content"><div class="aula-corpo">
-<p class="constr"><b>Em construção.</b> Esta página já tem o lugar de cada parte e será escrita no modelo da <a href="../t1/aula01.html">aula 1</a>.</p>
-<div class="faixa f1"><span class="n">1</span>Pergunta</div><p><i>Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</i></p>
-<div class="faixa f2"><span class="n">2</span>Ver</div><h3>DNS, web (HTTP) e e-mail</h3><p>Teoria curta, vídeo e animação interativa entram aqui.</p>
-<div class="faixa f3"><span class="n">3</span>Fazer</div><p><b>Prática da aula:</b> Packet Tracer: servidores DNS e web + e-mail</p><p>Link da ficha da prática e campo de matrícula (dados individuais) entram aqui.</p>
-<div class="faixa f4"><span class="n">4</span>Explicar</div><p>Exercícios com resposta imediata e código de conclusão entram aqui.</p>
-<nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula03.html">← Aula anterior: IPv6 básico e IPv6 entregue pelo provedor; servidor DHCP</a><a href="../../aulas/t3/aula05.html">Próxima aula: FTP e SSH; publicar um serviço para fora (redirecionamento de porta) →</a></nav></div></div></main>
+<main id="conteudo-principal"><section class="hero-section" aria-labelledby="hero-heading"><div class="hero-container"><div class="aula-hero"><div><span class="hero-tag">3º trimestre · A pequena empresa ligada ao provedor</span><h2 id="hero-heading" class="hero-title">DNS, web (HTTP) e e-mail</h2><p class="hero-desc">Como coloco a empresa no ar, ligada ao provedor, com serviços e segurança?</p><p><span class="selo">Aula 4</span><span class="selo">Missão: colocar o nome da empresa no ar</span></p><nav class="partes" aria-label="Partes da aula"><a href="#pergunta">1 Pergunta</a><a href="#ver">2 Ver</a><a href="#fazer">3 Fazer</a><a href="#explicar">4 Explicar</a></nav></div><img src="../../img/dnsweb.svg" alt="O nome empresa.com.br é traduzido pelo DNS em um IP, e o navegador usa esse IP para pedir a página ao servidor web."></div></div></section><div class="main-content"><div class="aula-corpo"><p id="aviso" class="chamada" role="alert" tabindex="-1" hidden></p><div class="cartao comeco"><h3>🎯 Antes de começar</h3><p><b>Tempo:</b> cerca de 50 minutos. <b>Precisa de:</b> o computador do laboratório. A prática usa o Packet Tracer (servidores DNS, web e e-mail) e o terminal para nslookup/dig.</p><p><b>Ao final desta aula você vai conseguir:</b></p><ul><li>explicar o caminho de uma consulta DNS, do navegador até o servidor da empresa;</li><li>ler uma zona DNS: registros A, CNAME e MX;</li><li>reconhecer os códigos de resposta do HTTP (200, 301, 403, 404, 500);</li><li>dizer o que fazem SMTP, IMAP e POP3 e como o DNS ajuda o e-mail a achar a empresa.</li></ul><p class="dica">💡 Esta página explica tudo desde o zero. Vá na ordem e responda os testes rápidos: eles dão a resposta na hora.</p></div>
+<section id="pergunta"><div class="faixa f1"><span class="n">1</span>Pergunta</div><h2>Ninguém decora 203.0.113.10. Como o nome empresa.com.br leva até o servidor certo, e o e-mail até a caixa certa?</h2><p>A empresa já tem um servidor com IP público. Mas os clientes não vão digitar números: vão digitar <b>nomes</b>. E o e-mail precisa chegar em <b>pessoa@empresa.com.br</b>.</p><p>Quem faz essa mágica é o <b>DNS</b>, que funciona como uma lista telefônica gigante. Depois o navegador conversa com o servidor usando o <b>HTTP</b>, e o e-mail viaja por outros protocolos (<b>SMTP</b>, <b>IMAP</b>, <b>POP3</b>). Hoje você vê os três por dentro.</p><p class="missao"><b>🎮 Sua missão nesta aula:</b> ler a zona DNS da sua empresa, interpretar respostas HTTP e saber qual protocolo faz cada parte do e-mail.</p></section>
+<section id="ver"><div class="faixa f2"><span class="n">2</span>Ver</div><h2>4.1 O DNS: a lista telefônica da internet</h2>
+<p>O computador só entende endereços IP. O <b>DNS</b> traduz o nome que você digita no IP correspondente. Você já usou isso na aula 6 do 1º trimestre, quando o <code>ping</code> em um nome falhava e em um número funcionava.</p>
+<img src="../../img/dnsweb.svg" alt="O navegador pergunta ao DNS qual o IP de empresa.com.br, recebe a resposta e depois pede a página ao servidor web." style="max-width:100%;border-radius:16px">
+<div class="analogia"><b>🧩 Analogia:</b> é como procurar um contato no celular: você digita o nome e o celular acha o número. O DNS faz isso para a internet inteira, com a diferença de que ninguém guarda a lista toda em um só lugar.</div>
+<h2>4.2 Quem responde? A hierarquia</h2>
+<p>Os nomes são lidos <b>da direita para a esquerda</b>. Em <code>www.empresa.com.br</code>:</p>
+<ul><li><b>.</b> (a raiz, invisível): sabe quem cuida de cada final (<code>.br</code>, <code>.com</code>...).</li><li><b>.br</b>: sabe quem cuida de cada domínio registrado no Brasil.</li><li><b>empresa.com.br</b>: o servidor da própria empresa (ou de uma hospedagem) é quem <b>sabe a resposta final</b>. É o servidor <b>autoritativo</b>.</li></ul>
+<p>O seu computador não faz essa viagem toda. Ele pergunta a um <b>resolvedor</b> (o DNS do provedor ou o 8.8.8.8), que faz as perguntas por ele e <b>guarda a resposta na memória (cache)</b> por um tempo chamado <b>TTL</b>.</p>
+<div class="cartao"><button type="button" id="btnDn" class="alt">▶ Próximo passo</button> <button type="button" id="btnDnZ" class="alt">↺ Recomeçar</button> <label style="margin-left:1rem"><input type="radio" name="cache" value="sem" checked> Primeira vez (sem cache)</label> <label><input type="radio" name="cache" value="com"> Já está no cache</label><pre class="term" id="dnSaida" aria-live="polite">Escolha o caso e clique em Próximo passo.</pre></div>
+<div class="quiz" data-ok="c" data-msg-ok="Certo! O servidor da própria empresa dá a resposta final." data-msg-no="Quem dá a resposta final é o servidor autoritativo, o da própria empresa (ou da hospedagem)."><p><b>🧪 Teste rápido:</b> quem sabe de verdade o IP de www.empresa.com.br?</p><button type="button" data-o="a">O servidor raiz</button><button type="button" data-o="b">O seu navegador</button><button type="button" data-o="c">O servidor autoritativo da empresa</button><p class="fb" aria-live="polite"></p></div>
+<h2>4.3 A zona DNS da empresa: os registros</h2>
+<p>O administrador cria, no servidor DNS, uma lista de <b>registros</b>. Os mais usados:</p>
+<table class="tab"><thead><tr><th>Tipo</th><th>O que diz</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td><b>A</b></td><td>nome → IPv4</td><td><code>www  A  203.0.113.10</code></td></tr>
+<tr><td><b>AAAA</b></td><td>nome → IPv6</td><td><code>www  AAAA  2001:db8::10</code></td></tr>
+<tr><td><b>CNAME</b></td><td>apelido de outro nome</td><td><code>ftp  CNAME  www</code> (ftp vai para o mesmo IP do www)</td></tr>
+<tr><td><b>MX</b></td><td>servidor que recebe o e-mail, com prioridade</td><td><code>@  MX  10  mail1</code></td></tr>
+<tr><td><b>NS</b></td><td>servidores DNS da zona</td><td><code>@  NS  ns1</code></td></tr>
+<tr><td><b>TXT</b></td><td>texto livre (verificações, anti-fraude de e-mail)</td><td><code>@  TXT  "v=spf1 ..."</code></td></tr></tbody></table>
+<p>No <b>MX</b>, quanto <b>menor</b> o número, <b>maior</b> a prioridade. O e-mail tenta primeiro o 10; só se ele não responder, tenta o 20.</p>
+<div class="quiz" data-ok="a" data-msg-ok="Certo! Menor número, maior prioridade." data-msg-no="No MX o menor número é o preferido: 10 vem antes de 20."><p><b>🧪 Teste rápido:</b> a zona tem MX 10 (mailA) e MX 20 (mailB). O e-mail vai primeiro para...</p><button type="button" data-o="a">mailA</button><button type="button" data-o="b">mailB</button><p class="fb" aria-live="polite"></p></div>
+<h2>4.4 HTTP: o navegador pede, o servidor responde</h2>
+<p>Com o IP em mãos, o navegador abre uma conexão TCP na porta 80 (HTTP) ou 443 (HTTPS) e faz um <b>pedido</b>. O servidor devolve uma <b>resposta</b> que começa com um <b>código de estado</b>.</p>
+<pre class="term">$ curl -I https://www.empresa.com.br/
+HTTP/1.1 200 OK
+Content-Type: text/html
+Server: nginx</pre>
+<table class="tab"><thead><tr><th>Código</th><th>Significa</th><th>Pense assim</th></tr></thead><tbody>
+<tr><td><b>200</b> OK</td><td>Deu certo</td><td>"Aqui está a página."</td></tr>
+<tr><td><b>301</b> Moved</td><td>Mudou para outro endereço</td><td>"Mudei, vá para lá."</td></tr>
+<tr><td><b>401</b> Unauthorized</td><td>Precisa se identificar</td><td>"Quem é você? Faça login."</td></tr>
+<tr><td><b>403</b> Forbidden</td><td>Proibido para você</td><td>"Sei quem é, mas não pode."</td></tr>
+<tr><td><b>404</b> Not Found</td><td>Não existe</td><td>"Essa página não está aqui."</td></tr>
+<tr><td><b>500</b> Server Error</td><td>Defeito no servidor</td><td>"Eu travei, não é culpa sua."</td></tr></tbody></table>
+<div class="dica">Regra de bolso: começou com <b>2</b> = sucesso; <b>3</b> = redirecionamento; <b>4</b> = erro de quem pediu; <b>5</b> = erro do servidor.</div>
+<p>Os dois métodos mais comuns são <b>GET</b> (buscar uma página) e <b>POST</b> (enviar dados, como um formulário). O <b>HTTPS</b> é o HTTP dentro de uma conexão criptografada: o cadeado do navegador.</p>
+<div class="quiz" data-ok="b" data-msg-ok="Certo! 404: o servidor está bem, a página é que não existe." data-msg-no="404 quer dizer página inexistente. Defeito do servidor seria 500."><p><b>🧪 Teste rápido:</b> o navegador mostra 404. O que aconteceu?</p><button type="button" data-o="a">O servidor travou</button><button type="button" data-o="b">A página pedida não existe</button><button type="button" data-o="c">Falta fazer login</button><p class="fb" aria-live="polite"></p></div>
+<h2>4.5 E-mail: três protocolos, três trabalhos</h2>
+<ul><li><b>SMTP</b> (porta 25, ou 587): <b>envia</b>. Leva a mensagem do seu programa até o servidor e de servidor para servidor.</li><li><b>IMAP</b> (porta 143, ou 993): <b>lê</b> as mensagens que ficam <b>guardadas no servidor</b>, igual em todos os seus aparelhos.</li><li><b>POP3</b> (porta 110, ou 995): <b>baixa</b> as mensagens para um computador e normalmente as apaga do servidor.</li></ul>
+<div class="analogia"><b>🧩 Analogia:</b> SMTP é o <b>carteiro</b> que leva a carta. O servidor de e-mail é a <b>agência dos Correios</b>. IMAP é abrir a caixa postal e ler a carta lá mesmo; POP3 é levar a carta para casa e deixar a caixa vazia.</div>
+<p>E o DNS? Para entregar um e-mail para <code>ana@empresa.com.br</code>, o servidor de quem envia consulta o <b>registro MX</b> de <code>empresa.com.br</code> e descobre <b>qual servidor recebe</b>. Sem o MX certo, o e-mail se perde.</p>
+<h2>4.6 Lendo o nslookup</h2>
+<p>O <code>nslookup</code> (ou <code>dig</code>) pergunta ao DNS. As respostas contam a história:</p>
+<pre class="term">$ nslookup www.empresa.com.br
+Server:  8.8.8.8
+Address: 8.8.8.8#53
+
+Non-authoritative answer:
+Name:    www.empresa.com.br
+Address: 203.0.113.10</pre>
+<ul><li><b>NXDOMAIN</b>: o nome não existe (digitou errado ou o registro não foi criado).</li><li><b>timed out</b>: não conseguiu falar com o servidor DNS (rede ou DNS errado).</li><li><b>SERVFAIL</b>: o servidor DNS falhou ao responder.</li><li>Respondeu um IP, mas o site é outro: registro antigo, ou <b>cache</b> ainda dentro do TTL.</li></ul>
+<div data-avancado><h2>4.7 Para ir além</h2><p>O e-mail moderno usa registros TXT como <b>SPF</b>, <b>DKIM</b> e <b>DMARC</b> para provar que a mensagem veio mesmo da empresa e reduzir fraude e spam. Já o DNS pode ser consultado também por TCP (porta 53) quando a resposta é grande, e o <b>DNSSEC</b> assina as respostas para evitar falsificação.</p></div>
+<h2>Glossário rápido</h2><ul><li><b>DNS:</b> traduz nomes em endereços IP.</li><li><b>Resolvedor:</b> o servidor DNS que faz as perguntas por você e guarda a resposta.</li><li><b>Servidor autoritativo:</b> o servidor DNS que dá a resposta final de um domínio.</li><li><b>TTL:</b> tempo que uma resposta DNS pode ficar guardada no cache.</li><li><b>Registro A / CNAME / MX:</b> nome para IP; apelido de outro nome; servidor que recebe o e-mail.</li><li><b>HTTP / HTTPS:</b> protocolo da web, sem e com criptografia.</li><li><b>SMTP / IMAP / POP3:</b> enviar e-mail / ler no servidor / baixar para o computador.</li></ul>
+<h2>Resumo (a cola da aula)</h2><ol class="resumo"><li>O DNS traduz nomes em IPs; o resolvedor pergunta por você e guarda no cache (TTL).</li><li>A resposta final vem do servidor autoritativo do domínio.</li><li>Registros: A (nome→IPv4), AAAA (IPv6), CNAME (apelido), MX (e-mail), NS, TXT.</li><li>No MX, o menor número é o servidor preferido.</li><li>HTTP: 200 deu certo, 301 mudou, 403 proibido, 404 não existe, 500 defeito no servidor.</li><li>E-mail: SMTP envia, IMAP lê no servidor, POP3 baixa; o MX diz onde entregar.</li></ol></section>
+<section id="fazer"><div class="faixa f3"><span class="n">3</span>Fazer</div><h2>Sua missão: o DNS e os serviços da empresa</h2><p>Siga os passos <b>na ordem</b>. Marque cada um quando terminar.</p>
+<ol class="passos"><li><label><input type="checkbox" class="chk"> <b>Passo 1:</b> digite sua matrícula e receba a zona DNS da sua empresa.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 2:</b> responda o que a zona diz sobre web, FTP e e-mail.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 3:</b> relacione cada situação ao código HTTP.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 4:</b> relacione cada ação de e-mail ao protocolo.</label></li><li><label><input type="checkbox" class="chk"> <b>Passo 5:</b> diagnostique a saída do nslookup, clique em Conferir, responda o teste final e copie o código.</label></li></ol>
+<div class="cartao"><label for="mat"><b>Passo 1.</b> Digite sua matrícula (só números):</label><br><input id="mat" inputmode="numeric" autocomplete="off"> <button type="button" id="btnMat" class="alt">Gerar minha atividade</button></div>
+<div id="atividade" hidden><p>Esta atividade foi gerada <b>só para você</b>. O colega do lado recebe uma diferente.</p><div class="cartao"><h3>1. A zona DNS da sua empresa</h3><pre class="term" id="zona"></pre><div id="zq"></div>
+<h3>2. Qual código HTTP?</h3><div id="hq"></div>
+<h3>3. Qual protocolo de e-mail?</h3><div id="eq"></div>
+<h3>4. Diagnóstico do nslookup</h3><pre class="term" id="nsl"></pre><label id="dq"></label></div><p><button type="button" id="btnConf" class="alt">Conferir</button> <span id="fbConf" role="status" aria-live="polite"></span></p>
+<details class="papel"><summary>🆘 Travou? Veja uma ajuda</summary><p>Zona: procure a linha do nome (www, ftp). Se for CNAME, siga o apelido até achar a linha A: o IP é o mesmo. No MX, o menor número é o servidor preferido. HTTP: 2xx deu certo; 301 mudou; 401 login; 403 proibido; 404 não existe; 500 defeito do servidor. E-mail: SMTP envia, IMAP lê no servidor, POP3 baixa, MX é o DNS. nslookup: NXDOMAIN = o nome não existe; timed out = não alcançou o DNS; SERVFAIL = o DNS falhou; IP diferente do esperado = registro antigo ou cache.</p></details>
+<p class="cartao"><b>📋 Prática do laboratório:</b> Na prática do laboratório (Packet Tracer): montar servidores DNS e web, criar os registros A e conferir com nslookup. A ficha será entregue pela professora.</p></div></section>
+<section id="explicar" hidden><div class="faixa f4"><span class="n">4</span>Explicar</div><h2>Teste final</h2><p>Responda e veja o resultado na hora. Cada pergunta vale 1 ponto.</p>
+<div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="O DHCP entrega IPs; o DNS traduz nomes."><p><b>1.</b> O DNS serve para...</p><button type="button" data-o="a">traduzir nomes em IPs</button><button type="button" data-o="b">aumentar a velocidade do Wi-Fi</button><button type="button" data-o="c">entregar IPs aos aparelhos</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="CNAME é um apelido."><p><b>2.</b> O registro CNAME é...</p><button type="button" data-o="a">um apelido para outro nome</button><button type="button" data-o="b">o servidor de e-mail</button><button type="button" data-o="c">o IPv6 do servidor</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="Menor número, maior prioridade."><p><b>3.</b> Em MX 10 e MX 20, o e-mail tenta primeiro o...</p><button type="button" data-o="a">10</button><button type="button" data-o="b">20</button><button type="button" data-o="c">O que estiver mais acima na lista</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="5xx é erro do servidor."><p><b>4.</b> O código 500 indica...</p><button type="button" data-o="a">defeito no servidor</button><button type="button" data-o="b">página inexistente</button><button type="button" data-o="c">falta de login</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="SMTP envia; IMAP e POP3 leem."><p><b>5.</b> Qual protocolo ENVIA e-mail?</p><button type="button" data-o="a">SMTP</button><button type="button" data-o="b">IMAP</button><button type="button" data-o="c">POP3</button><p class="fb" aria-live="polite"></p></div><div class="quiz pont" data-ok="a" data-msg-ok="Certo!" data-msg-no="TTL é o tempo de validade no cache."><p><b>6.</b> O TTL de um registro DNS é...</p><button type="button" data-o="a">quanto tempo a resposta pode ficar no cache</button><button type="button" data-o="b">a prioridade do e-mail</button><button type="button" data-o="c">a velocidade do servidor</button><p class="fb" aria-live="polite"></p></div>
+<button type="button" id="btnFim" class="alt">Ver meu resultado</button>
+<div id="final" hidden><p id="resumo" class="res"></p><p>Seu código de conclusão (copie e cole no Moodle):</p><div class="codigo" id="codigo" tabindex="0"></div>
+<p><button type="button" id="btnCopiar" class="alt">Copiar código</button> <span id="fbCopiar" role="status" aria-live="polite"></span></p><p class="dica">A matrícula que vale é a que você digitou na parte "Fazer" (<b id="matUsada"></b>).</p>
+<p class="dica">Cole o código no Moodle. Ele mostra quem você é (pela matrícula) e quantos pontos fez. As suas escolhas na atividade entram na conta dos pontos.</p></div></section><nav class="prox" aria-label="Aula anterior e próxima"><a href="../../aulas/t3/aula03.html">← Aula anterior: IPv6 básico e IPv6 entregue pelo provedor; servidor DHCP</a><a href="../../aulas/t3/aula05.html">Próxima aula: FTP e SSH; publicar um serviço para fora (redirecionamento de porta) →</a></nav></div></div></main>
   <footer class="site-footer" role="contentinfo">
     <div class="footer-container">
       <p class="footer-brand">Redes de Computadores · Profª Angelita Rettore de Araujo</p>
@@ -45,5 +109,44 @@
       <p class="footer-year">© 2027 · Técnico em Informática</p>
     </div>
   </footer>
-</body>
+<script src="../../js/validacao.js"></script><script src="../../js/aula.js"></script><script>
+const AULA={cod:"C4",total:4};
+
+let feito=false;
+function PR(seed,sal){let x=((seed+sal*7919)>>>0)||1; return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0; return x/4294967296;};}
+const HT=[['A página existe e foi entregue ao navegador',200],['O endereço mudou de lugar de vez e o servidor manda o navegador ao novo',301],['É preciso fazer login antes de ver a página',401],['O usuário está identificado, mas não tem permissão para esta área',403],['O endereço digitado não existe no servidor',404],['O programa do servidor travou ao montar a página',500]];
+const CODS=[200,301,401,403,404,500];
+const EM=[['Levar a mensagem do seu programa de e-mail ao servidor, e de servidor a servidor','SMTP'],['Ler a caixa de entrada mantendo as mensagens guardadas no servidor, iguais em todos os aparelhos','IMAP'],['Baixar as mensagens para um único computador e apagá-las do servidor','POP3'],['Descobrir qual servidor recebe o e-mail de um domínio','Registro MX do DNS']];
+const PRO=['SMTP','IMAP','POP3','Registro MX do DNS'];
+const NS=[['** server can\'t find www.%D: NXDOMAIN','O nome não existe: foi digitado errado ou o registro não foi criado'],[';; connection timed out; no servers could be reached','Não alcançou o servidor DNS: problema de rede ou DNS configurado errado'],['** server can\'t find www.%D: SERVFAIL','O servidor DNS falhou ao responder'],['Non-authoritative answer:\nName: www.%D\nAddress: 203.0.113.7\n(o servidor novo da empresa é 203.0.113.%N)','O registro A está antigo (ou o cache ainda vale): ele aponta para o IP errado']];
+AULA.gerar=S=>{ const r=PR(S.seed,4);
+ const ip=(b,m)=>'203.0.113.'+(b+Math.floor(r()*m)); const W=ip(10,25),M1=ip(40,25),M2=ip(70,25); S.ips=[W,M1,M2]; S.W=W;
+ S.dom='empresa'+S.m.slice(-3)+'.com.br'; const sw=r()<.5; S.pref=sw?'mail2':'mail1'; const pa=sw?[20,10]:[10,20];
+ $('#zona').textContent=S.dom+'\nwww    A      '+W+'\nftp    CNAME  www\nmail1  A      '+M1+'\nmail2  A      '+M2+'\n@      MX '+pa[0]+'   mail1\n@      MX '+pa[1]+'   mail2';
+ const opIP=()=>embaralha(S.ips,S.m,'c4i').map(v=>'<option value="'+v+'">'+v+'</option>').join('');
+ $('#zq').innerHTML='<p>Qual IP responde por <code>www.'+S.dom+'</code>? <select id="z1"><option value="">escolha...</option>'+opIP()+'</select></p><p>Qual IP responde por <code>ftp.'+S.dom+'</code>? <select id="z2"><option value="">escolha...</option>'+opIP()+'</select></p><p>O e-mail para <code>@'+S.dom+'</code> é entregue primeiro em qual servidor? <select id="z3"><option value="">escolha...</option><option value="mail1">mail1</option><option value="mail2">mail2</option><option value="www">www</option></select></p>';
+ S.ht=embaralha(HT,S.m,'c4h').slice(0,3);
+ $('#hq').innerHTML=S.ht.map((h,i)=>'<p>'+h[0]+': <select class="hc" data-i="'+i+'"><option value="">escolha...</option>'+CODS.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></p>').join('');
+ S.em=embaralha(EM,S.m,'c4e');
+ $('#eq').innerHTML=S.em.map((h,i)=>'<p>'+h[0]+': <select class="ep" data-i="'+i+'"><option value="">escolha...</option>'+PRO.map(c=>'<option value="'+c+'">'+c+'</option>').join('')+'</select></p>').join('');
+ S.ns=embaralha(NS,S.m,'c4n')[0]; S.nsi=NS.indexOf(S.ns);
+ $('#nsl').textContent='$ nslookup www.'+S.dom+'\n'+S.ns[0].replace('%D',S.dom).replace('%N',(+S.W.split('.')[3]));
+ $('#dq').innerHTML='O que essa saída indica? <select id="d1"><option value="">escolha...</option>'+embaralha(NS.map(x=>x[1]),S.m,'c4d').map(t=>'<option value="'+t+'">'+t+'</option>').join('')+'</select>';
+ $('#fbConf').textContent=''; feito=false; };
+$('#btnConf').onclick=()=>{ if(!S)return; const hc=[...document.querySelectorAll('.hc')],ep=[...document.querySelectorAll('.ep')];
+ if(!$('#z1').value||!$('#z2').value||!$('#z3').value||hc.some(x=>!x.value)||ep.some(x=>!x.value)||!$('#d1').value){$('#fbConf').textContent='Responda tudo antes de conferir.';return;}
+ const ok1=$('#z1').value===S.W&&$('#z2').value===S.W&&$('#z3').value===S.pref;
+ const ok2=hc.every(x=>+x.value===S.ht[+x.dataset.i][1]);
+ const ok3=ep.every(x=>x.value===S.em[+x.dataset.i][1]);
+ const ok4=$('#d1').value===S.ns[1]; S.ac=(ok1?1:0)+(ok2?1:0)+(ok3?1:0)+(ok4?1:0); feito=true;
+ $('#fbConf').textContent=(ok1?'✔ Zona lida certo. ':'✖ Zona: o CNAME aponta para o IP do nome de destino, e o MX menor vem primeiro. ')+(ok2?'✔ Códigos HTTP certos. ':'✖ Códigos: 2xx ok, 3xx mudou, 4xx erro de quem pediu, 5xx erro do servidor. ')+(ok3?'✔ Protocolos certos. ':'✖ E-mail: SMTP envia, IMAP lê no servidor, POP3 baixa. ')+(ok4?'✔ Diagnóstico certo.':'✖ Diagnóstico: releia o que cada mensagem do nslookup quer dizer.'); };
+AULA.pronto=S=>feito?null:"Responda tudo e clique em Conferir, na parte Fazer.";
+AULA.pontos=S=>S.ac;
+const TS={sem:["1. Você digita www.empresa.com.br. O computador olha o cache local: está vazio.","2. Ele pergunta ao resolvedor (DNS do provedor ou 8.8.8.8): \"qual o IP de www.empresa.com.br?\".","3. O resolvedor também não sabe. Pergunta a um servidor RAIZ: \"quem cuida do .br?\".","4. A raiz responde: \"pergunte ao servidor do .br\".","5. O servidor do .br responde: \"empresa.com.br é com o servidor ns1 da empresa\".","6. O resolvedor pergunta ao servidor autoritativo da empresa: \"www = 203.0.113.10 (TTL 3600 s)\".","7. O resolvedor guarda a resposta por 1 hora e entrega o IP ao computador. O navegador já pode abrir a conexão."],com:["1. Você digita www.empresa.com.br. O computador pergunta ao resolvedor.","2. O resolvedor já tem a resposta no cache (o TTL ainda não acabou).","3. Ele responde na hora: 203.0.113.10. Foi rápido porque ninguém precisou viajar até a raiz.","4. Quando o TTL acabar, a resposta sai do cache e a pergunta completa é feita de novo."]};
+let ix=0; const md=()=>document.querySelector('input[name=cache]:checked').value;
+$('#btnDn').onclick=()=>{ const l=TS[md()]; if(ix>=l.length)ix=0; $('#dnSaida').textContent=l.slice(0,ix+1).join('\n'); ix++; $('#btnDn').textContent=ix>=l.length?'↺ Ver de novo':'▶ Próximo passo'; };
+$('#btnDnZ').onclick=()=>{ix=0;$('#dnSaida').textContent='Escolha o caso e clique em Próximo passo.';$('#btnDn').textContent='▶ Próximo passo';};
+document.querySelectorAll('input[name=cache]').forEach(r=>r.onchange=()=>$('#btnDnZ').onclick());
+
+</script></body>
 </html>
