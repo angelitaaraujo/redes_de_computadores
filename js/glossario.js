@@ -88,7 +88,15 @@
     { id: 'vlan', nomes: ['VLAN', 'VLANs'], oque: 'Divisão lógica da rede em partes separadas dentro do mesmo equipamento.', serve: 'Para separar funcionários, visitantes e câmeras.' },
     { id: 'radius', nomes: ['RADIUS', '802.1X'], oque: 'Sistema que confere usuário e senha de cada pessoa antes de liberar o Wi-Fi.', serve: 'Para saber quem entrou na rede, sem senha única compartilhada.' },
     { id: 'ap', nomes: ['ponto de acesso'], oque: 'O aparelho que emite o sinal Wi-Fi, ligado à rede por cabo.', serve: 'Para cobrir o escritório com Wi-Fi.' },
-    { id: 'roaming', nomes: ['roaming'], oque: 'Quando o aparelho passa de um ponto de acesso para outro sem cair.', serve: 'Para andar pelo prédio sem perder a conexão.' }
+    { id: 'roaming', nomes: ['roaming'], oque: 'Quando o aparelho passa de um ponto de acesso para outro sem cair.', serve: 'Para andar pelo prédio sem perder a conexão.' },
+    { id: 'telnet', nomes: ['Telnet'], oque: 'Acesso remoto antigo que manda tudo, inclusive a senha, em texto puro.', serve: 'Hoje serve de aviso: use o SSH no lugar dele.' },
+    { id: 'criptografia', nomes: ['criptografia', 'cifra', 'cifrada', 'cifrar'], oque: 'Embaralhar uma mensagem com uma chave para que só quem tem a chave consiga ler.', serve: 'Para proteger senhas e dados no caminho pela rede.' },
+    { id: 'menor privilegio', nomes: ['menor privilégio'], oque: 'Regra de dar a cada pessoa ou aparelho só o acesso de que precisa.', serve: 'Para limitar o estrago se alguém for invadido.' },
+    { id: 'defesa em camadas', nomes: ['defesa em camadas'], oque: 'Usar várias proteções juntas, para que uma cubra a falha da outra.', serve: 'Para que um erro isolado não derrube a segurança toda.' },
+    { id: 'dmz', nomes: ['DMZ'], oque: 'Rede separada onde ficam os servidores visíveis da internet.', serve: 'Para que, se um servidor for invadido, o resto da empresa continue protegido.' },
+    { id: 'hardening', nomes: ['endurecer', 'hardening'], oque: 'Reduzir os pontos fracos de um equipamento: desligar o que não usa, trocar senhas, atualizar.', serve: 'Para deixar o equipamento mais difícil de atacar.' },
+    { id: 'vlsm', nomes: ['VLSM'], oque: 'Dividir um bloco de endereços em fatias de tamanhos diferentes.', serve: 'Para dar a cada setor o tamanho que ele precisa, sem desperdício.' },
+    { id: 'banca', nomes: ['banca'], oque: 'As pessoas que ouvem a sua apresentação e fazem perguntas.', serve: 'Para verificar se você entende o que montou.' }
   ];
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
   var mapa = {}, todos = [];

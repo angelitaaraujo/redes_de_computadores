@@ -1,6 +1,6 @@
 // Validação leve: gera parâmetros a partir da matrícula e um código de conclusão.
 // ATENÇÃO: o "SAL" é visível no código-fonte; serve para dificultar cópia casual, não para prova valendo nota.
-const SAL = "redes-tecnico-2027-troque-este-sal";
+const SAL = "redes-ifc-videira-fac09c853a514ef4";
 function hash32(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
 function semente(matricula){return hash32("seed|"+matricula.trim()+"|"+SAL);}
 function codigoConclusao(matricula,atividade,pontos){

@@ -73,6 +73,8 @@ html.espaco-largo main p,html.espaco-largo main li{line-height:2}
 table.tab{border-collapse:collapse;width:100%;margin:.8rem 0}
 table.tab th,table.tab td{border:1px solid var(--border-color);padding:.6rem .8rem;text-align:left;vertical-align:top}
 table.tab th{background:var(--code-bg)}
+@media (max-width:480px){table.tab th,table.tab td{padding:.4rem .45rem;font-size:.9rem}
+select{max-width:100%}}
 dl dt{font-weight:700;margin-top:.6rem}dl dd{margin:0 0 .2rem 0}
 .resumo li{margin:.4rem 0}
 .passos{list-style:none;padding-left:0}.passos li{margin:.5rem 0}
